@@ -1,38 +1,42 @@
 # Linvo
 
-Free, responsive website for learning English 🇬🇧 and Polish 🇵🇱.
+Free, responsive language-learning website for **English** 🇬🇧 and **Polish** 🇵🇱.
 
-## Linvo 1.0: 350 lessons per language
+## Linvo 1.1 — 470 lessons per learning language
 
-Each language now offers **350 themed mini-lessons** and **2,340 words or example phrases**. In total, both English and Polish provide **700 lessons** and **4,680 learning entries**.
+The English and Polish courses now each contain **470 lesson and practice sessions** with **3,060 learning entries** (including review repetitions). Together, they offer **940 sessions** and **6,120 study-entry appearances** across the two languages.
 
-| CEFR-themed level | Lessons per course |
+| CEFR-themed level | Sessions per study language |
 | --- | ---: |
-| A1 | 77 |
-| A2 | 69 |
-| B1 | 69 |
-| B2 | 45 |
-| C1 | 45 |
-| C2 | 45 |
-| **Total** | **350** |
+| A1 | 97 |
+| A2 | 89 |
+| B1 | 89 |
+| B2 | 65 |
+| C1 | 65 |
+| C2 | 65 |
+| **Total** | **470** |
 
-This release adds 90 lessons per learning language (15 per level), with six vocabulary or phrase entries per new lesson. The 540 new learning entries in each course have independently written English and Polish versions, plus Ukrainian, Russian, German, Japanese and Simplified Chinese translations. Lesson names and teaching notes are also localized.
+### What is new in v1.1?
 
-The content spans foundational nouns, calendar dates and travel dialogues through discussions, research vocabulary, formal correspondence, rhetorical devices, idioms, and precise language.
+- **40 new themed lessons per language**: 20 A1 vocabulary topics (120 new words and phrases) and 20 A2 real-life dialogue topics (120 new phrases).
+- **80 new mixed-review sessions per language**: 20 each at B1, B2, C1 and C2, combining previously studied expressions from different lessons. These sessions offer additional quizzes, listening and practice but **do not add 480 new unique terms**; their entries intentionally repeat previous material.
+- **720 additional lesson-entry appearances per language**, of which 240 are newly authored and 480 are selected for spaced mixed review.
+- All new A1/A2 entries, title text, and instructions have complete translations in seven UI languages: English, Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese.
+- Advanced review expressions reuse previously authored seven-language translations. All review IDs are new; existing lesson IDs are unchanged so completion state and previous progress persist.
 
-**Important:** The B2, C1 and C2 modules are short, thematic vocabulary and phrase units, not complete CEFR-level curricula or a proficiency certification.
+### Features
 
-## Features
+- Study English or Polish; English is the default UI language.
+- Interface supports English, Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese.
+- Study text pronunciation in the target language and interface-language translation pronunciation, subject to available system voices.
+- Lessons and quizzes, vocabulary dictionary, flashcards, spaced repetition, level filters A1–C2, XP, streaks, and light/dark settings.
+- Progress lives in current browser localStorage, with no account or cross-device syncing.
+- No paid services or backend; static HTML/CSS/JavaScript.
 
-- Learn English or Polish, with an English default UI.
-- Interface languages: English, Ukrainian, Russian, Polish, German, Japanese, Simplified Chinese.
-- Lesson translations and speech use your UI language; study words are spoken in the language you are learning, subject to installed browser/OS voices.
-- Level filtering, quizzes, flashcards, dictionary search, reviews, XP, streaks, and light/dark theme.
-- Previous lesson IDs remain unchanged so local completion, review history and preferences are preserved.
-- Progress is saved in the current browser only, without an account or cross-device sync.
+**Note:** These are themed vocabulary, dialogue and review units. The B2–C2 content is not a complete accredited CEFR curriculum or certification.
 
-## Running and publishing
+### Run locally
 
-No paid API or backend is required. For local preview run `python -m http.server 8080`, then open http://localhost:8080/.
+Use `python -m http.server 8080` and open http://localhost:8080/.
 
-Pushes to `main` deploy to https://4mywebs.github.io/Linvo/ using GitHub Actions.
+GitHub Actions publishes `main` at https://4mywebs.github.io/Linvo/.
