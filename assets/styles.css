@@ -38,3 +38,7 @@
 .hero-copy h1 span{color:var(--brand)}
 @media(max-width:850px){.top-right{gap:8px}.topbar{padding-inline:16px}.interface-select-wrap select{max-width:123px;padding:8px 20px 8px 7px;font-size:12px}.top-xp{font-size:12px}.ui-settings-button{width:36px;height:36px}}
 @media(max-width:420px){.topbar .crumb{font-size:10px;max-width:65px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topbar .top-right{gap:5px}.topbar .top-xp{font-size:10px}.settings-interface select{width:100%;max-width:none}}
+
+/* Keep seven-language controls usable on narrow mobile screens. */
+@media(max-width:760px){.topbar .lang-switch{display:none}.topbar .crumb{flex:1;min-width:0}.topbar .top-right{gap:7px}}
+@media(max-width:420px){.topbar .top-xp{display:none}.topbar .top-right{flex:none}.interface-select-wrap select{max-width:145px}.topbar .crumb{max-width:120px}}
