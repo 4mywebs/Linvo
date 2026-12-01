@@ -1,0 +1,161 @@
+/* Linvo 0.3 — dark mode. All overrides apply ONLY with data-theme="dark". */
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --canvas:#0e101a;
+  --surface:#191d2b;
+  --ink:#eff1fc;
+  --muted:#b5bed3;
+  --line:#333b50;
+  --brand:#a698ff;
+  --brand-dark:#8371f1;
+  --brand-light:#302b52;
+  --mint:#55dfb9;
+  --shadow:0 12px 36px #07091045;
+}
+html[data-theme="dark"] body {background:var(--canvas);color:var(--ink)}
+html[data-theme="dark"] ::selection{background:#7767e4;color:white}
+/* Navigation and persistent header */
+html[data-theme="dark"] .sidebar{background:#151925;border-right-color:var(--line)}
+html[data-theme="dark"] .brand-text{color:var(--ink)}
+html[data-theme="dark"] .brand-mark{background:#7164e6;box-shadow:0 7px 16px #5e46e435}
+html[data-theme="dark"] .nav-link{color:#b6bdd2}
+html[data-theme="dark"] .nav-link:hover{background:#262d3e;color:#fff}
+html[data-theme="dark"] .nav-link.active{background:#302b52;color:#c2b8ff}
+html[data-theme="dark"] .settings-link{color:#bbc2d4}
+html[data-theme="dark"] .settings-link:hover,html[data-theme="dark"] .settings-link.active{color:#c0b6ff}
+html[data-theme="dark"] .topbar{background:#141824e8;border-bottom-color:var(--line)}
+html[data-theme="dark"] .crumb{color:#b7c0d5}
+html[data-theme="dark"] .crumb span{color:#848da5}
+html[data-theme="dark"] .top-xp{color:#c2baff}
+html[data-theme="dark"] .lang-switch{background:#202536;border-color:var(--line)}
+html[data-theme="dark"] .lang-switch button{color:#afb6ca}
+html[data-theme="dark"] .lang-switch button.active{background:#393552;color:#e8e3ff;box-shadow:none}
+html[data-theme="dark"] .mobile-nav{background:#171b29f5;border-color:var(--line);box-shadow:0 -5px 25px #0005}
+html[data-theme="dark"] .interface-select-wrap select,
+html[data-theme="dark"] .ui-settings-button{background:#22283a;color:#eff1fc;border-color:#3b435e}
+html[data-theme="dark"] .interface-select-wrap select:hover,
+html[data-theme="dark"] .ui-settings-button:hover{border-color:#a89aff;background:#2d3150;color:#cbbfff}
+/* All primary cards */
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .quick-card,
+html[data-theme="dark"] .lesson-card,
+html[data-theme="dark"] .mode-card,
+html[data-theme="dark"] .empty-state,
+html[data-theme="dark"] .quiz-finish {background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+html[data-theme="dark"] .stat-card strong,
+html[data-theme="dark"] .ring b,
+html[data-theme="dark"] .flash-card strong{color:var(--ink)}
+html[data-theme="dark"] .stat-top,
+html[data-theme="dark"] .stat-card small,
+html[data-theme="dark"] .quick-card small,
+html[data-theme="dark"] .next-lesson p,
+html[data-theme="dark"] .progress-caption,
+html[data-theme="dark"] .course-head p,
+html[data-theme="dark"] .course-progress span,
+html[data-theme="dark"] .lesson-topic,
+html[data-theme="dark"] .lesson-meta,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .word-number,
+html[data-theme="dark"] .word-phrase span,
+html[data-theme="dark"] .flash-count,
+html[data-theme="dark"] .flash-hint,
+html[data-theme="dark"] .quiz-top,
+html[data-theme="dark"] .dict-result-count,
+html[data-theme="dark"] .dictionary-row span,
+html[data-theme="dark"] .dictionary-row small,
+html[data-theme="dark"] .goal-row span,
+html[data-theme="dark"] .settings-line span,
+html[data-theme="dark"] .day-column small,
+html[data-theme="dark"] .page-intro p,
+html[data-theme="dark"] .practice-intro p,
+html[data-theme="dark"] .mode-card small,
+html[data-theme="dark"] .quiz-finish p,
+html[data-theme="dark"] .search-empty,
+html[data-theme="dark"] .empty-state p{color:#b1bbd0}
+html[data-theme="dark"] .small-label{color:#b3b6d0}
+html[data-theme="dark"] .stat-icon,
+html[data-theme="dark"] .lesson-graphic,
+html[data-theme="dark"] .lavender,
+html[data-theme="dark"] .mode-circle,
+html[data-theme="dark"] .goal-bubble{background:#342e56;color:#baadff}
+html[data-theme="dark"] .mint{background:#173f3b;color:#65ebc7}
+html[data-theme="dark"] .peach{background:#4b3229;color:#ffb58a}
+html[data-theme="dark"] .goal-bubble.pink{background:#4c2945;color:#ff9ac5}
+html[data-theme="dark"] .quick-arrow,
+html[data-theme="dark"] .incomplete-mark{color:#adb5ce}
+/* Feature panels / hero artwork */
+html[data-theme="dark"] .hero{background:linear-gradient(115deg,#292746 0%,#232b47 56%,#172b38 100%);border-color:#444263}
+html[data-theme="dark"] .hero h1{color:#f7f5ff}
+html[data-theme="dark"] .hero p{color:#bcb9df}
+html[data-theme="dark"] .course-head{background:linear-gradient(120deg,#292745,#1d2539);border-color:#42415f}
+html[data-theme="dark"] .course-progress{background:#1e2333;border-color:#6457b5;color:#c1b6ff}
+html[data-theme="dark"] .lesson-header{background:linear-gradient(110deg,#292746,#1b2a3e);border-color:#45415f}
+html[data-theme="dark"] .lesson-header p{color:#b4b9d2}
+html[data-theme="dark"] .badge.violet{background:#322b57;color:#c1b4ff}
+html[data-theme="dark"] .badge.mint{background:#16483c;color:#6fe9c2}
+html[data-theme="dark"] .badge.quiet{background:#30374a;color:#c5cae0}
+html[data-theme="dark"] .done-icon,
+html[data-theme="dark"] .complete-check{background:#18463a;color:#7fe5bd}
+html[data-theme="dark"] .quick-card:hover,
+html[data-theme="dark"] .lesson-card:hover{border-color:#655c9b;box-shadow:0 10px 25px #0004}
+html[data-theme="dark"] .progress-track,
+html[data-theme="dark"] .quiz-track{background:#353950}
+html[data-theme="dark"] .progress-caption strong,
+html[data-theme="dark"] .day-column>span{color:#bcaeff}
+html[data-theme="dark"] .ring{background:conic-gradient(var(--brand) calc(var(--pct)*1%),#353650 0)}
+html[data-theme="dark"] .ring>div{background:#1b1f30}
+html[data-theme="dark"] .ring small,
+html[data-theme="dark"] .daily-copy>span,
+html[data-theme="dark"] .practice-count span{color:#b1bbd0}
+/* Lessons, buttons and flashcards */
+html[data-theme="dark"] .btn.outline,
+html[data-theme="dark"] .btn.speaker,
+html[data-theme="dark"] .chip{background:#252a3b;color:#e2e6f6;border-color:#454c64}
+html[data-theme="dark"] .chip.selected,
+html[data-theme="dark"] .mode-card.selected{background:#302b50;color:#e1d9ff;border-color:#9d8ffd}
+html[data-theme="dark"] .btn.danger{background:#542d38;color:#ffb6bb}
+html[data-theme="dark"] .ghost-back{color:#c3c4dd}
+html[data-theme="dark"] .sound-btn{background:#292845;color:#bfb4ff;border-color:#484263}
+html[data-theme="dark"] .sound-btn:hover{background:#3c3564;border-color:#9588ee}
+html[data-theme="dark"] .flash-card{background:linear-gradient(135deg,#292746,#242e4c 70%,#1c2938);border-color:#57517a;box-shadow:0 16px 40px #0004}
+html[data-theme="dark"] .flash-card.is-flipped{background:linear-gradient(135deg,#193f3a,#223e44 68%,#233848);border-color:#397a6d}
+html[data-theme="dark"] .flash-kicker,
+html[data-theme="dark"] .flash-index-icon{color:#b5aafa}
+html[data-theme="dark"] .flash-card.is-flipped .flash-kicker{color:#77dec0}
+html[data-theme="dark"] .completed-item{border-color:var(--line);background:#202636}
+/* Exercises: readable input, correct and incorrect states */
+html[data-theme="dark"] .practice-intro{background:linear-gradient(110deg,#2b2949,#1d2437)}
+html[data-theme="dark"] .practice-icon{background:#3f3566;color:#c2b5ff}
+html[data-theme="dark"] .practice-count{color:#c1b7ff}
+html[data-theme="dark"] .answer-option{background:#242a3b;color:#eff1fb;border-color:#434b62}
+html[data-theme="dark"] .answer-option>span{background:#353a50;color:#d0d5e5}
+html[data-theme="dark"] .answer-option:hover:not(:disabled){background:#2c3249;border-color:#8275d3}
+html[data-theme="dark"] .answer-option.picked{background:#302b54;border-color:#a296ff;color:#e5dfff}
+html[data-theme="dark"] .answer-option.correct,
+html[data-theme="dark"] .quiz-feedback.success{background:#183d34;border-color:#36b78d;color:#90efce}
+html[data-theme="dark"] .answer-option.wrong,
+html[data-theme="dark"] .quiz-feedback.error{background:#492732;border-color:#dd6b83;color:#ffc1ca}
+html[data-theme="dark"] .typing-form input{background:#222738;border-color:#454d68;color:#f4f5ff}
+html[data-theme="dark"] .typing-form input::placeholder{color:#9faac5}
+/* Search, glossary, settings */
+html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .dictionary-tools select{background:#22283a;border-color:#444c66;color:#dbe0f4}
+html[data-theme="dark"] .search-box input{background:transparent;color:#f1f3fc}
+html[data-theme="dark"] .search-box input::placeholder{color:#acb7ce}
+html[data-theme="dark"] .dictionary-row{border-color:var(--line)}
+html[data-theme="dark"] .dictionary-panel{background:var(--surface)}
+html[data-theme="dark"] .settings-panel{background:var(--surface)}
+html[data-theme="dark"] .week-bar{background:#403d61}
+html[data-theme="dark"] .week-bar.today{background:var(--brand)}
+html[data-theme="dark"] .settings-languages .chip.selected{background:#302b50}
+html[data-theme="dark"] .theme-switch .chip{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+html[data-theme="dark"] input,html[data-theme="dark"] select{accent-color:#a698ff}
+@media(max-width:760px){
+ html[data-theme="dark"] .mobile-nav{background:#171b29f5;border-color:#343b52}
+}
+/* Both themes share the same accessible layout for the appearance switch. */
+.theme-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theme-switch .chip{display:inline-flex;gap:9px;align-items:center;justify-content:center;min-width:108px}
+.theme-switch .chip[aria-pressed="true"]{border-color:#8d81ea}
+@media(max-width:560px){.theme-switch{width:100%}.theme-switch .chip{flex:1}}

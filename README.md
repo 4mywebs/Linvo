@@ -8,6 +8,7 @@ A lightweight, responsive website for learning **English and Polish**, with a li
 - Flashcards, vocabulary search, multiple-choice and typing quizzes.
 - XP, daily goals, activity history, spaced repetition and progress saved in localStorage.
 - Separate **learning language** (English or Polish) and **interface language** (English, Ukrainian, Russian, Polish, German, Japanese, Simplified Chinese).
+- Light theme by default with optional dark mode, adjustable in Settings and saved in the browser.
 - English interface by default. All UI strings and starter lesson content have bundled translations; switching works offline after loading.
 - No accounts, backend, paid APIs or tracking.
 
