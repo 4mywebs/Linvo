@@ -47,3 +47,9 @@ html[data-theme="dark"] .academy-feedback{border-color:#414961}
 @media(max-width:1000px){.academy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.academy-panel{padding:15px;gap:14px}.academy-grid,.academy-answers{grid-template-columns:1fr}.academy-tabs{gap:6px}.academy-tabs .chip{font-size:11px;padding:7px 10px}.academy-topic{padding:13px}.academy-bubble{padding:14px;font-size:14px}.academy-form input{flex-basis:100%}.academy-form .btn{width:100%}.academy-big{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.academy-topic,.academy-meter>span{transition:none}}
+
+/* Reading word translation and easy Academy access on small screens. */
+.academy-readable{line-height:2.1;font-size:15px}
+.academy-inlineword{display:inline;border:0;border-bottom:1px dotted var(--muted);padding:0 1px;margin:0 1px;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:0}
+.academy-inlineword:hover,.academy-inlineword:focus-visible{color:var(--brand);border-bottom:2px solid var(--brand);outline-offset:2px}
+@media(max-width:560px){.mobile-nav{overflow-x:auto;scrollbar-width:none}.mobile-nav::-webkit-scrollbar{display:none}.mobile-nav .nav-link{min-width:44px}.academy-readable{font-size:14px}}
