@@ -1,0 +1,25 @@
+/* Linvo 1.2 — scalable course catalogue, saved lessons and portable progress. */
+.catalog-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px;padding:15px;border:1px solid var(--line);background:var(--surface);border-radius:16px}
+.catalog-tools .search-box{flex:1 1 260px;min-width:180px;max-width:410px;height:44px}
+.catalog-tools .search-box input{font-size:14px}
+.catalog-kinds{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.catalog-kinds .chip{min-height:39px;padding:7px 13px;font-size:12px;white-space:nowrap}
+.catalog-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+.catalog-pager{display:flex;align-items:center;justify-content:center;gap:17px;margin:26px auto 8px;max-width:450px}
+.catalog-pager .btn{min-width:100px;min-height:41px}
+.catalog-pager .btn:disabled{opacity:.4;cursor:default}
+.catalog-pager span{color:var(--muted);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.practice-focus{justify-content:center;margin:14px 0 23px}
+.backup-buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.backup-label{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.backup-label .sr-only{position:absolute}
+.backup-label:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+.lesson-bottom{display:flex;gap:11px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.lesson-bottom .btn.outline{max-width:100%}
+.lesson-grid:empty:after{content:"No lessons found";display:block;color:var(--muted);padding:25px}
+html[data-theme="dark"] .catalog-tools{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .catalog-tools .search-box{background:#22283a;border-color:#434a60;color:var(--ink)}
+html[data-theme="dark"] .catalog-tools input{color:var(--ink)}
+html[data-theme="dark"] .catalog-count,html[data-theme="dark"] .catalog-pager span{color:#bbc4db}
+@media(max-width:760px){.catalog-tools{gap:9px;padding:12px}.catalog-tools .search-box{min-width:100%;max-width:none;flex-basis:100%}.catalog-count{margin-left:0;flex-basis:100%}.catalog-kinds{gap:6px}.catalog-kinds .chip{font-size:11px;padding:7px 10px}.catalog-pager{gap:10px;margin-top:20px}.catalog-pager .btn{min-width:80px;padding-inline:10px}.backup-buttons{width:100%}.lesson-bottom .btn{flex:1}}
+@media(max-width:420px){.catalog-kinds .chip{font-size:10px;padding:6px 9px}.backup-buttons .btn{width:100%}}
