@@ -1,35 +1,30 @@
 # Linvo
 
-A lightweight, dependency-free web app for learning English and Polish, with a Ukrainian interface.
+A lightweight, responsive website for learning **English and Polish**, with a light theme.
 
-## Current version — 0.1 (local prototype)
+## Available features
 
-- English and Polish A1 starter curricula (8 lessons per language, 48 words/phrases each).
-- Lessons with audio pronunciation using the browser's speech synthesis.
-- Multiple-choice tests for lessons and mixed practice, with optional typed-answer practice.
-- Flashcards and interval-based reviews (1 / 3 / 7 / 14 / 30 days).
-- Searchable vocabulary library, statistics, XP, daily goal, and learning activity.
-- Automatic progress persistence in the current browser through `localStorage`.
-- Responsive light interface, accessible keyboard controls, no dependencies or account needed.
+- 8 A1 lessons for English and 8 for Polish, including pronunciation.
+- Flashcards, vocabulary search, multiple-choice and typing quizzes.
+- XP, daily goals, activity history, spaced repetition and progress saved in localStorage.
+- Separate **learning language** (English or Polish) and **interface language** (English, Ukrainian, Russian, Polish, German, Japanese, Simplified Chinese).
+- English interface by default. All UI strings and starter lesson content have bundled translations; switching works offline after loading.
+- No accounts, backend, paid APIs or tracking.
 
-## Local use
+## Preview locally
 
-Option A: open `index.html` in a browser. For consistent browser behavior (including local storage), use a local web server:
+Open `index.html` in a browser or use:
 
 ```sh
 python -m http.server 8080
 ```
 
-Visit `http://localhost:8080/`.
+Open http://localhost:8080/.
 
-## Publishing later
+## Deployment
 
-No GitHub Actions workflow, build script, CI, or external hosting integration is included, intentionally. When ready to publish, enable GitHub Pages with **Deploy from a branch**, using `main` and `/ (root)`. The source contains all the files required by a static site. Note that GitHub Pages may still use a platform-managed Pages build/deploy internally.
+Pushing to `main` runs `.github/workflows/deploy.yml` and publishes the static site to [GitHub Pages](https://4mywebs.github.io/Linvo/).
 
-## Data and privacy
+## Progress
 
-All progress currently stays on one device/browser in `localStorage`. It does **not** sync between devices. Clearing browser data can erase progress. No user accounts, analytics, backend, or paid services are connected.
-
-## Next stages
-
-Extend curricula beyond A1, add comprehensive grammar lessons, improved exercises and optional cloud accounts/progress sync.
+Learning progress and interface language are stored only in the current browser. They do not synchronize between devices. Clearing site data will erase stored progress.
