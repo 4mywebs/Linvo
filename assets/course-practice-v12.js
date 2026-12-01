@@ -19,7 +19,7 @@
   zh:"练习六个不同主题的表达，听发音、回忆并通过测验检验掌握程度。"
  };
  const asLine=obj=>languages.map(lang=>obj[lang]).join("|");
- const usable=row=>row&&row[2]&&languages.every(k=>typeof row[2][k]==="string"&&row[2][k].trim()&&!/[|\\r\\n]/.test(row[2][k]));
+ const usable=row=>row&&row[2]&&languages.every(k=>typeof row[2][k]==="string"&&row[2][k].trim()&&!/[|\r\n]/.test(row[2][k]));
  function rng(seed){let s=seed|0;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296;}}
  const stages=["revisit","strengthen","recall","connect","master"];
  let total=0;
