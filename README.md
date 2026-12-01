@@ -1,58 +1,44 @@
 # Linvo
 
-A free and responsive English 🇬🇧 and Polish 🇵🇱 learning website, published at https://4mywebs.github.io/Linvo/.
+Free English 🇬🇧 and Polish 🇵🇱 learning website: https://4mywebs.github.io/Linvo/
 
-## Linvo 1.3 — exactly twice as many learning sessions
+## Linvo 1.4
 
-The two courses each contain **3,340 lessons and learning sessions** (previously 1,670), across six CEFR-themed levels. Combined, the site contains **6,680 sessions**. In version 1.3, both courses receive **1,670 new, uniquely composed practice sessions**.
+Linvo has **3,340 study sessions for English and 3,340 for Polish**, spanning CEFR-themed A1–C2 levels. The majority of these sessions are intentionally varied combinations of existing expressions for practice, **not 3,340 unique vocabulary units**.
 
-| CEFR-themed level | Previous per course | New per course | Growth |
-| --- | ---: | ---: | ---: |
-| A1 | 297 | 594 | 2× |
-| A2 | 289 | 578 | 2× |
-| B1 | 289 | 578 | 2× |
-| B2 | 265 | 530 | 2× |
-| C1 | 265 | 530 | 2× |
-| C2 | 265 | 530 | 2× |
-| **Total** | **1,670** | **3,340** | **2×** |
+### Academy — deeper learning in two languages
 
-### What has been added?
+A new dedicated **Academy** section provides:
 
-The **1,670 new sessions per language** are skill-focused combinations of six previously written and translated phrases, selected from six distinct lessons at the same level. They have stable IDs and distinct sets, and are tagged with appropriate methods such as listening, reverse translation, typing, multiple-choice, and mixed review.
+- **20 authored grammar lessons** (10 per study language), with localized explanations and **60 original multiple-choice practice questions**.
+- **8 original graded reading passages** (4 per language), with translations in all seven interface languages and questions on understanding.
+- **6 guided dialogues** (3 per language) with response choices and recorded completion.
+- **Listening practice**: browser text-to-speech reads a phrase while the text stays hidden; you type what you hear.
+- **Speaking practice**: browser speech recognition compares transcribed words with a phrase. It does **not** assess pronunciation quality or accent. Recognition availability and audio processing depend on the browser/service. Manual typed fallback is available.
+- **Sentence builder**: reorder existing study phrases to form sentences.
+- **Mini exams and an approximate placement check**; these are short self-assessments **not CEFR certification**.
+- **Personal study plan**: minutes per day, days per week and recommended next grammar and reading lessons.
+- **Personal vocabulary**: add and remove original phrases, then practise them with regular flashcards and quick exercises.
 
-**These are 1,670 new training sessions, not 1,670 new independently authored vocabulary topics or 10,020 new words.** The combined session entries include intentional repetition for reinforcement. There are approximately **20,280 word/phrase appearances per course including review repetitions**, not 20,280 unique words.
+### Improvements
 
-### Learning functionality expanded
+- Main-course completion is **shown separately from repeated practice sessions** and Academy achievements.
+- Quiz progress is stored in sessionStorage so the regular study quiz can resume after refresh in the same tab.
+- Speech settings include speed and browser-provided voice selection.
+- Progress backups now include Academy study data and allow **merge** as well as replacement. Offline-only storage: no account required.
+- Filtering/search, dark/light theme, review mistakes, saved lessons, and keyboard shortcuts remain.
+- **PWA/offline support**: the service worker caches site resources for later offline use after a successful first load. Installation support depends on the browser; speech recognition may require internet access.
+- The seven interface languages are English (default), Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese.
 
-- **Four quiz methods (previously two):** multiple-choice, typed answers, **listening dictation** (hear the target phrase without seeing it, then type it), and **reverse translation** (read the interface-language translation and write the phrase in the learning language).
-- **Skill-specific session recommendations**, plus a choice of all four modes at any lesson.
-- A **skill filter** in the lessons catalogue (listening, reverse translation, writing, multiple choice, mixed review), along with level, title/phrase search and themed/review/saved filters.
-- **Mistake notebook:** incorrect answers are recorded independently for English and Polish. A dedicated practice focus repeats missed words; correct answers remove them from the notebook.
-- **Keyboard shortcuts:** Space to flip flashcards, left/right arrow to mark review, 1–4 to select multiple-choice answers, Enter to advance after answering.
-- Existing **XP, streaks, dark/light mode, flashcards, spaced repetition, saved lessons, progress charts, seven-language interface and JSON backup export/import** remain.
-- Performance controls: 36 visible lessons per page, 50 dictionary entries per page, 30 flashcards per round. The dictionary excludes repeated study material.
-- All *new interface labels and learning guides* are provided for **English, Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese**. Pronunciation relies on the voices available in the user's browser/OS.
+### Technology
 
-### Learning language and progress
+Static HTML, CSS and JavaScript, no paid API or required server. All user progress is stored locally on the device. Browser voice features vary by platform.
 
-The study languages are English and Polish. The default interface is English; switch the interface language independently in the header or Settings. Progress is stored locally in your browser and is **not synchronized between devices** automatically; use Settings → Backups to transfer it.
-
-Previous lesson IDs and stored progress are retained; newly available sessions make the overall completion denominator larger.
-
-**CEFR warning:** These are themed language learning and review exercises, not complete accredited courses or a CEFR exam certificate.
-
-### Develop and test locally
-
-No paid APIs or backend are required. Start a local server:
+### Local testing and deployment
 
 ```sh
 python -m http.server 8080
+node --test tests/*.test.cjs
 ```
 
-Run regression tests with Node.js:
-
-```sh
-node --test tests/linvo.test.cjs
-```
-
-GitHub Actions checks JavaScript and regression tests before deploying the `main` branch to GitHub Pages.
+GitHub Actions tests JavaScript and runs regression tests before publishing `main` to GitHub Pages.

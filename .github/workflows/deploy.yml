@@ -28,6 +28,11 @@ jobs:
           node --check assets/course-skills-v13.js
           node --check assets/i18n-v12.js
           node --check assets/i18n-v13.js
+          node --check assets/academy-data-v14.js
+          node --check assets/academy-stories-v14.js
+          node --check assets/academy-v14.js
+          node --check assets/i18n-v14.js
+          node --check sw.js
 
       - name: Run curriculum and UI regression tests
         run: node --test tests/linvo.test.cjs
@@ -46,6 +51,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
+          cp manifest.webmanifest sw.js _site/
           cp -R assets _site/
           touch _site/.nojekyll
 
