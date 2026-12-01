@@ -1,20 +1,21 @@
 {
   "id": "./",
-  "name": "Linvo — English & Polish",
+  "name": "Linvo — Learn English and Polish",
   "short_name": "Linvo",
-  "description": "Offline vocabulary, grammar, reading and language practice",
-  "lang": "en",
+  "description": "English and Polish learning, practice, listening and review.",
   "start_url": "./#home",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f9fd",
-  "theme_color": "#f7f9fd",
+  "orientation": "any",
+  "background_color": "#f7f7fc",
+  "theme_color": "#7058e8",
+  "lang": "en",
   "icons": [
     {
-      "src": "assets/favicon.svg",
+      "src": "./assets/linvo-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
