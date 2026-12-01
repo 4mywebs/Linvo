@@ -128,7 +128,7 @@ test("1,670 additional focused training lessons per course, in all seven UI lang
    for(const [level,count] of Object.entries(expected)){
      const arr=added.filter(l=>l.level===level);
      assert.equal(arr.length,count);
-     assert.equal(lessons.filter(l=>l.level===level).length,count*2);
+     assert.equal(lessons.filter(l=>(l.level||'A1')===level).length,count*2);
    }
    const modes=new Set(added.map(l=>l.trainingMode));
    for(const mode of ["choice","typing","reverse","listening"])assert.ok(modes.has(mode));
