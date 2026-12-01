@@ -9,8 +9,8 @@ const ROOT=path.resolve(__dirname,"..");
 const read=file=>fs.readFileSync(path.join(ROOT,file),"utf8");
 const html=read("index.html");
 const scripts=[...html.matchAll(/<script src="([^"]+)"(?:\s+defer)?><\/script>/g)].map(m=>m[1].split("?")[0]);
-function setup(){
- const eventHandlers={},saved=new Map();
+function setup(options={}){
+ const eventHandlers={},saved=new Map(options.saved||[]),session=new Map(options.session||[]);
  const app={markup:"",set innerHTML(v){this.markup=v},get innerHTML(){return this.markup},querySelectorAll(){return[]}};
  const mockInput={value:"",selectionStart:0,focus(){},setSelectionRange(){}};
  const typedInput={value:""};
@@ -23,18 +23,20 @@ function setup(){
   body:{appendChild(){}},
   createElement(){return{click(){},remove(){}}}
  };
- const location={hash:"#home"};
+ const location={hash:options.hash||"#home"};
  const win={location,addEventListener(type,cb){eventHandlers["window:"+type]=cb},alert(){},confirm(){return true},speechSynthesis:{cancel(){},getVoices(){return[]},speak(){}}};
  win.LINVO_THEME={get(){return"light"},set(){return true}};
  const localStorage={getItem(key){return saved.get(key)??null},setItem(key,value){saved.set(key,String(value))}};
- const context={window:win,document:doc,localStorage,location,history:{replaceState(a,b,hash){location.hash=hash}},NodeFilter:{SHOW_TEXT:4,FILTER_REJECT:2,FILTER_ACCEPT:1},SpeechSynthesisUtterance:function(text){this.text=text},speechSynthesis:win.speechSynthesis,console,setTimeout(){},URL:{createObjectURL(){return"blob:test"},revokeObjectURL(){}}};
+ const sessionStorage={getItem:key=>session.get(key)||null,setItem:(key,value)=>session.set(key,String(value)),removeItem:key=>session.delete(key)};
+ const FakeFormData=class{constructor(form){this.form=form}get(key){return this.form.fields?.[key]??null}};
+ const context={window:win,document:doc,localStorage,sessionStorage,FormData:FakeFormData,location,history:{replaceState(a,b,hash){location.hash=hash}},NodeFilter:{SHOW_TEXT:4,FILTER_REJECT:2,FILTER_ACCEPT:1},SpeechSynthesisUtterance:function(text){this.text=text},speechSynthesis:win.speechSynthesis,console,setTimeout(){},URL:{createObjectURL(){return"blob:test"},revokeObjectURL(){}}};
  for(const file of scripts){
   if(file==="assets/theme.js")continue;
   vm.runInNewContext(read(file),context,{filename:file,timeout:15000});
  }
  function click(dataset){assert.equal(typeof eventHandlers.click,"function");eventHandlers.click({target:{closest(){return{dataset}}}})}
  function go(hash){location.hash=hash;eventHandlers["window:hashchange"]()}
- return{app,win,localStorage,doc,click,go,events:eventHandlers,typedInput};
+ return{app,win,localStorage,doc,click,go,events:eventHandlers,typedInput,saved,session};
 }
 function idCount(markup,regex){return[...markup.matchAll(regex)].length}
 test("assets are present, unique and executable in loading order",()=>{
@@ -175,4 +177,99 @@ test("reverse and writing modes accept text instead of multiple choice",()=>{
  assert.match(app.markup,/data-mode="listening"/);
  click({action:"practice-mode",mode:"reverse"});
  assert.match(app.markup,/data-mode="reverse"/);
+});
+
+test("Academy has separate English and Polish grammar, reading and dialogues with seven-language notes",()=>{
+ const{win}=setup(),loc=["en","pl","uk","ru","de","ja","zh"];
+ const data=win.LINVO_ACADEMY_DATA;
+ for(const l of ["en","pl"]){
+   assert.equal(data.grammar[l].length,10);
+   assert.equal(data.reading[l].length,4);
+   assert.equal(data.dialogues[l].length,3);
+   for(const item of data.grammar[l]){
+     assert.ok(loc.every(k=>item.title[k]&&item.note[k]),item.id);
+     assert.ok(item.questions.length>=2,item.id);
+   }
+   for(const item of data.reading[l]){
+     assert.ok(loc.every(k=>item.title[k]&&item.translation[k]),item.id);
+     assert.ok(item.questions.length>=2,item.id);
+   }
+ }
+});
+test("Academy grammar and comprehension quizzes complete and persist separately from review lessons",()=>{
+ const{app,click,go,localStorage}=setup();
+ go("#academy");assert.match(app.markup,/Academy/);
+ click({action:"academy-tab",tab:"grammar"});
+ click({action:"academy-open",type:"grammar",id:"en-articles"});
+ for(let i=0;i<3;i++){click({action:"academy-answer",index:"0"});click({action:"academy-next"});}
+ const stored=JSON.parse(localStorage.getItem("linvo:academy:v14"));
+ assert.ok(stored.en.completed.grammar.includes("en-articles"));
+ click({action:"academy-tab",tab:"reading"});
+ click({action:"academy-open",type:"reading",id:"morning"});
+ for(let i=0;i<2;i++){click({action:"academy-answer",index:"0"});click({action:"academy-next"});}
+ assert.ok(JSON.parse(localStorage.getItem("linvo:academy:v14")).en.completed.reading.includes("morning"));
+ go("#progress");assert.match(app.markup,/academy-stats/);
+});
+test("Academy dialogues advance through answers in both study languages",()=>{
+ const{app,click,go,localStorage}=setup();
+ go("#academy");click({action:"academy-tab",tab:"dialogue"});
+ click({action:"academy-open",type:"dialogue",id:"cafe"});
+ assert.match(app.markup,/Hello! What would you like/);
+ click({action:"academy-dialogue",index:"1"});assert.match(app.markup,/Try again/);
+ for(let i=0;i<3;i++)click({action:"academy-dialogue",index:"0"});
+ assert.ok(JSON.parse(localStorage.getItem("linvo:academy:v14")).en.completed.dialogue.includes("cafe"));
+ click({action:"language",lang:"pl"});go("#academy");
+ click({action:"academy-tab",tab:"dialogue"});click({action:"academy-open",type:"dialogue",id:"kawiarnia"});
+ assert.match(app.markup,/Dzień dobry/);
+ for(let i=0;i<3;i++)click({action:"academy-dialogue",index:"0"});
+ assert.ok(JSON.parse(localStorage.getItem("linvo:academy:v14")).pl.completed.dialogue.includes("kawiarnia"));
+});
+test("Academy speech and listening have a manual fallback and sentence-building tokens",()=>{
+ const{app,click,go}=setup();
+ go("#academy");click({action:"academy-tab",tab:"builder"});
+ click({action:"academy-sentence-new"});
+ assert.match(app.markup,/data-action="academy-add"/);
+ click({action:"academy-add",index:"0"});assert.match(app.markup,/data-action="academy-remove"/);
+ click({action:"academy-tab",tab:"listening"});click({action:"academy-sentence-new"});
+ assert.match(app.markup,/id="academy-listen-form"/);assert.match(app.markup,/data-action="academy-hear"/);
+ click({action:"academy-tab",tab:"speaking"});click({action:"academy-sentence-new"});
+ assert.match(app.markup,/manually|manuall|Type|text/i);
+ assert.match(app.markup,/id="academy-speech-form"/);
+});
+test("Academy custom vocabulary safely appears in the dictionary and persists per language",()=>{
+ const{app,click,go,events,localStorage}=setup();
+ go("#academy");click({action:"academy-tab",tab:"custom"});
+ const form={id:"academy-custom-form",fields:{word:"Unusual phrase",meaning:"Незвична фраза"}};
+ events.submit({target:form,preventDefault(){}});
+ const saved=JSON.parse(localStorage.getItem("linvo:academy:v14"));
+ assert.equal(saved.en.custom.length,1);
+ go("#words");assert.match(app.markup,/Unusual phrase/);
+ click({action:"language",lang:"pl"});go("#academy");click({action:"academy-tab",tab:"custom"});
+ assert.doesNotMatch(app.markup,/Unusual phrase/);
+});
+test("Academy placement check records an estimate, not a certification",()=>{
+ const{app,click,go,localStorage}=setup();
+ go("#academy");click({action:"academy-tab",tab:"exam"});click({action:"academy-placement"});
+ for(let i=0;i<8;i++){click({action:"academy-answer",index:"0"});click({action:"academy-next"});}
+ const data=JSON.parse(localStorage.getItem("linvo:academy:v14"));
+ assert.equal(data.en.placement,"B2");
+ assert.match(app.markup,/not a certified|not a certification|not a certified level|not a certificate/i);
+});
+test("Standard quizzes resume from per-tab session storage after refresh",()=>{
+ const first=setup();first.go("#lesson/v12-a1-practice-001");first.click({action:"start-lesson-quiz"});
+ assert.ok(first.session.has("linvo:quiz-draft:v14"));
+ const second=setup({saved:first.saved,session:first.session,hash:"#quiz"});
+ assert.match(second.app.markup,/quiz-page/);
+ second.click({action:"quiz-exit"});
+ assert.equal(second.session.has("linvo:quiz-draft:v14"),false);
+});
+test("Academy PWA assets and accessible voice settings are wired",()=>{
+ const{app,go}=setup();go("#settings");
+ assert.match(app.markup,/id="speech-rate"/);
+ assert.match(app.markup,/id="speech-voice"/);
+ assert.match(app.markup,/name="backup-mode"/);
+ assert.match(html,/manifest.webmanifest/);
+ assert.ok(fs.existsSync(path.join(ROOT,"sw.js")));
+ const manifest=JSON.parse(read("manifest.webmanifest"));
+ assert.equal(manifest.display,"standalone");
 });
