@@ -111,7 +111,7 @@
   const lessonEmoji=name=>LESSON_EMOJI[name]||'✏️';
   const lessonMatches=()=>{const query=normalizeAnswer(state.lessonQuery);return lessons().filter(l=>
     (state.level==='all'||(l.level||'A1')===state.level)&&
-    (state.lessonKind==='all'||(state.lessonKind==='review' ? isReviewLesson(l) : !isReviewLesson(l)))&&
+    (state.lessonKind==='all'||(state.lessonKind==='review'?isReviewLesson(l):state.lessonKind==='favorite'?isFavorite(l.id):!isReviewLesson(l)))&&
     (!query||normalizeAnswer(lessonTitle(l)).includes(query)||normalizeAnswer(l.topic||'').includes(query)||l.words.some(w=>normalizeAnswer(w[0]).includes(query)||normalizeAnswer(gloss(w)).includes(query)))
   );};
   const visibleLessons=()=>lessonMatches().slice(state.lessonPage*36,state.lessonPage*36+36);
