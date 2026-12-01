@@ -29,6 +29,8 @@ jobs:
           node --check assets/app.js
           node --check assets/course-practice-v12.js
           node --check assets/i18n-v12.js
+          node --check assets/course-skills-v13.js
+          node --check assets/i18n-v13.js
 
       - name: Run curriculum and UI regression tests
         run: node --test tests/linvo.test.cjs

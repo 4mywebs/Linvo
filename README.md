@@ -1,48 +1,58 @@
 # Linvo
 
-**Linvo** is a free, browser-based learning site for English 🇬🇧 and Polish 🇵🇱, with an English-default interface and seven UI languages.
+A free and responsive English 🇬🇧 and Polish 🇵🇱 learning website, published at https://4mywebs.github.io/Linvo/.
 
-## Version 1.2 — 1,670 learning sessions per language
+## Linvo 1.3 — exactly twice as many learning sessions
 
-Both language courses now have **1,670 lessons and practice sessions** each. Version 1.2 adds exactly **1,200 distinct mixed-practice sessions per language** (200 each at A1, A2, B1, B2, C1 and C2).
+The two courses each contain **3,340 lessons and learning sessions** (previously 1,670), across six CEFR-themed levels. Combined, the site contains **6,680 sessions**. In version 1.3, both courses receive **1,670 new, uniquely composed practice sessions**.
 
-| CEFR-themed level | Sessions per language | New in 1.2 |
-| --- | ---: | ---: |
-| A1 | 297 | +200 |
-| A2 | 289 | +200 |
-| B1 | 289 | +200 |
-| B2 | 265 | +200 |
-| C1 | 265 | +200 |
-| C2 | 265 | +200 |
-| **Total** | **1,670** | **+1,200** |
+| CEFR-themed level | Previous per course | New per course | Growth |
+| --- | ---: | ---: | ---: |
+| A1 | 297 | 594 | 2× |
+| A2 | 289 | 578 | 2× |
+| B1 | 289 | 578 | 2× |
+| B2 | 265 | 530 | 2× |
+| C1 | 265 | 530 | 2× |
+| C2 | 265 | 530 | 2× |
+| **Total** | **1,670** | **3,340** | **2×** |
 
-### What the new 1,200 sessions contain
+### What has been added?
 
-Each session combines six previously authored and translated expressions from **six distinct lessons at the same level**. Sets are deterministically generated with different combinations, and session IDs remain stable for saved progress.
+The **1,670 new sessions per language** are skill-focused combinations of six previously written and translated phrases, selected from six distinct lessons at the same level. They have stable IDs and distinct sets, and are tagged with appropriate methods such as listening, reverse translation, typing, multiple-choice, and mixed review.
 
-**Important distinction:** these are **1,200 new mixed-revision practice sessions, not 1,200 independent newly written vocabulary topics**. Each course contains **10,260 study-entry appearances including repeat practice**, rather than 10,260 unique words. This prevents misleading vocabulary totals. The 1,200 sessions are available both for English and for Polish; they do not require any translation service.
+**These are 1,670 new training sessions, not 1,670 new independently authored vocabulary topics or 10,020 new words.** The combined session entries include intentional repetition for reinforcement. There are approximately **20,280 word/phrase appearances per course including review repetitions**, not 20,280 unique words.
 
-### New site functionality and bug fixes
+### Learning functionality expanded
 
-- **Search lessons and phrases**, filter by level and by **themed lessons / reviews / saved lessons**.
-- **Pagination (36 lessons per page)** so thousands of cards do not render at once.
-- **Paginated dictionary (50 entries per page)** with word/translation search, excluding repeated review expressions from dictionary counts.
-- **Flashcard practice limited to 30 cards per round**, with duplicate terms removed from the source vocabulary pool.
-- **Saved lessons** persist locally for each learning language.
-- **Export progress** as a JSON backup and **import on another device** in Settings. Import replaces current progress after confirmation; the JSON is validated.
-- **Practice focus** for all vocabulary or vocabulary due for review.
-- Quiz prompts now correctly refer to the **interface language** instead of always Ukrainian. Multiple-choice distractors are filled to four choices when available.
-- Existing lesson IDs, course progress, settings, XP and review history are retained.
-- New controls have translations in **English, Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese**, plus light/dark styling.
+- **Four quiz methods (previously two):** multiple-choice, typed answers, **listening dictation** (hear the target phrase without seeing it, then type it), and **reverse translation** (read the interface-language translation and write the phrase in the learning language).
+- **Skill-specific session recommendations**, plus a choice of all four modes at any lesson.
+- A **skill filter** in the lessons catalogue (listening, reverse translation, writing, multiple choice, mixed review), along with level, title/phrase search and themed/review/saved filters.
+- **Mistake notebook:** incorrect answers are recorded independently for English and Polish. A dedicated practice focus repeats missed words; correct answers remove them from the notebook.
+- **Keyboard shortcuts:** Space to flip flashcards, left/right arrow to mark review, 1–4 to select multiple-choice answers, Enter to advance after answering.
+- Existing **XP, streaks, dark/light mode, flashcards, spaced repetition, saved lessons, progress charts, seven-language interface and JSON backup export/import** remain.
+- Performance controls: 36 visible lessons per page, 50 dictionary entries per page, 30 flashcards per round. The dictionary excludes repeated study material.
+- All *new interface labels and learning guides* are provided for **English, Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese**. Pronunciation relies on the voices available in the user's browser/OS.
 
-### Technology
+### Learning language and progress
 
-Linvo runs on static HTML, CSS and JavaScript, without user accounts, backend dependencies or paid APIs. Progress is stored in localStorage on the current browser; use the backup export/import controls to move it between browsers or devices.
+The study languages are English and Polish. The default interface is English; switch the interface language independently in the header or Settings. Progress is stored locally in your browser and is **not synchronized between devices** automatically; use Settings → Backups to transfer it.
 
-**CEFR note:** Levels are themed practice groups, not full accredited curricula or language certification.
+Previous lesson IDs and stored progress are retained; newly available sessions make the overall completion denominator larger.
 
-Run locally using `python -m http.server 8080` and visit http://localhost:8080/.
+**CEFR warning:** These are themed language learning and review exercises, not complete accredited courses or a CEFR exam certificate.
 
-### Testing and deployment
+### Develop and test locally
 
-`node --test tests/linvo.test.cjs` runs automated checks for lesson counts, seven-language translations, unique practice sets, pagination, saved lessons, quizzes, and backups. GitHub Actions runs tests before deploying `main` to https://4mywebs.github.io/Linvo/.
+No paid APIs or backend are required. Start a local server:
+
+```sh
+python -m http.server 8080
+```
+
+Run regression tests with Node.js:
+
+```sh
+node --test tests/linvo.test.cjs
+```
+
+GitHub Actions checks JavaScript and regression tests before deploying the `main` branch to GitHub Pages.
