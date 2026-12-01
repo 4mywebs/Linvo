@@ -17,7 +17,7 @@ function sanitize(data){const out={};for(const l of ["en","pl"]){const x=data?.[
 function read(){try{return sanitize(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return sanitize({})}}
 window.LINVO_ACADEMY={create({tr,ui,language,rerender,speak,addXP,wordPool}){
  let saved=read(),tab="overview",active=null,quiz=null,step=0,dialogueFeedback="",sentence=null,feedback="",message="",recognized="";
- const T=k=>tr(k),L=()=>language(),d=()=>saved[L()],collection=type=>C[type][L()],day=()=>new Date().toISOString().slice(0,10);
+ const T=k=>tr(k),L=()=>language(),d=()=>saved[L()],collection=type=>(type==="dialogue"?C.dialogues:C[type])[L()],day=()=>new Date().toISOString().slice(0,10);
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
  const log=()=>{d().studyDays[day()]=(d().studyDays[day()]||0)+1;save()};
  const title=x=>x?.title?.[ui()]||x?.title?.en||"";
