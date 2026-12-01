@@ -35,7 +35,7 @@ jobs:
           node --check sw.js
 
       - name: Run curriculum and UI regression tests
-        run: node --test tests/linvo.test.cjs
+        run: node --test tests/*.test.cjs
 
   deploy:
     needs: test
