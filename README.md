@@ -1,31 +1,25 @@
 # Linvo
 
-A lightweight, responsive website for learning **English and Polish**, with a light theme.
+Free, responsive language-learning website for **English** 🇬🇧 and **Polish** 🇵🇱.
 
-## Available features
+## Courses
 
-- 8 A1 lessons for English and 8 for Polish, including pronunciation.
-- Flashcards, vocabulary search, multiple-choice and typing quizzes.
-- XP, daily goals, activity history, spaced repetition and progress saved in localStorage.
-- Separate **learning language** (English or Polish) and **interface language** (English, Ukrainian, Russian, Polish, German, Japanese, Simplified Chinese).
-- Light theme by default with optional dark mode, adjustable in Settings and saved in the browser.
-- English interface by default. All UI strings and starter lesson content have bundled translations; switching works offline after loading.
-- No accounts, backend, paid APIs or tracking.
+- **44 lessons in each learning language**, ranging from A1 foundations through A2 everyday situations to B1 communication.
+- **336 vocabulary items and example phrases per language** (672 bilingual study entries in total).
+- New lessons include a short teaching note in all seven supported interface languages.
+- Translate into your selected interface language: English, Ukrainian, Russian, Polish, German, Japanese, or Simplified Chinese.
+- Hear vocabulary in the studied language; hear translations and learning tips in your interface language, using browser text-to-speech voices when available.
+- Filter lessons by A1, A2 and B1. Practice through flashcards, typed answers, multiple-choice exercises and vocabulary search.
+- Track progress with XP, daily streaks and spaced repetition. Choose light or dark mode.
 
-## Preview locally
+## Technology and local use
 
-Open `index.html` in a browser or use:
-
-```sh
-python -m http.server 8080
-```
-
-Open http://localhost:8080/.
+HTML, CSS and JavaScript, no paid APIs or server required. Serve locally with `python -m http.server 8080`, then open `http://localhost:8080/`.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml` and publishes the static site to [GitHub Pages](https://4mywebs.github.io/Linvo/).
+Each push to `main` deploys via GitHub Actions to [Linvo](https://4mywebs.github.io/Linvo/).
 
-## Progress
+## Privacy
 
-Learning progress and interface language are stored only in the current browser. They do not synchronize between devices. Clearing site data will erase stored progress.
+Progress and preferences are saved in browser `localStorage` and do not synchronize between devices.

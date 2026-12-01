@@ -167,3 +167,9 @@ html[data-theme="dark"] .settings-link.active{background:#302b52;color:#c2b8ff}
 html[data-theme="dark"] .ui-settings-button{background:#202536;border-color:#39415a;color:#c5cbe0}
 html[data-theme="dark"] .ui-settings-button:hover,
 html[data-theme="dark"] .ui-settings-button.active{background:#302b52;border-color:#625a94;color:#c2b8ff}
+
+/* Bilingual speech and course controls in dark mode */
+html[data-theme="dark"] .learning-guide p{color:#e9edfa}
+html[data-theme="dark"] .level-count{background:#443b68;color:#dfd5ff}
+html[data-theme="dark"] .learning-guide .voice-btn,
+html[data-theme="dark"] .quiz-prompt .voice-btn{background:#2b2a47;color:#bfb3ff;border-color:#4d466e}

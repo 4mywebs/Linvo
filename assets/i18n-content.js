@@ -3,3 +3,6 @@ window.LINVO_I18N.add({"Привітання":{"en":"Greetings","ru":"Приве
 
 /* Appearance settings translated for every interface locale. */
 window.LINVO_I18N.add({"Тема":{"en":"Theme","ru":"Тема","pl":"Motyw","de":"Design","ja":"テーマ","zh":"主题"},"Світла":{"en":"Light","ru":"Светлая","pl":"Jasny","de":"Hell","ja":"ライト","zh":"浅色"},"Темна":{"en":"Dark","ru":"Тёмная","pl":"Ciemny","de":"Dunkel","ja":"ダーク","zh":"深色"}});
+
+/* Expanded curriculum filters, learning tips and voice labels. */
+window.LINVO_I18N.add({"Усі рівні":{"en":"All levels","ru":"Все уровни","pl":"Wszystkie poziomy","de":"Alle Stufen","ja":"すべてのレベル","zh":"所有级别"},"Рівень":{"en":"Level","ru":"Уровень","pl":"Poziom","de":"Niveau","ja":"レベル","zh":"级别"},"Навчальна підказка":{"en":"Learning tip","ru":"Подсказка","pl":"Wskazówka","de":"Lerntipp","ja":"学習のヒント","zh":"学习提示"},"Озвучити переклад":{"en":"Hear translation","ru":"Озвучить перевод","pl":"Odsłuchaj tłumaczenie","de":"Übersetzung anhören","ja":"翻訳を聞く","zh":"朗读翻译"},"Озвучити навчальною мовою":{"en":"Hear in the learning language","ru":"Озвучить на изучаемом языке","pl":"Odsłuchaj w języku nauki","de":"In der Lernsprache anhören","ja":"学習する言語で聞く","zh":"用学习语言朗读"}});
