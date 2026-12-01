@@ -88,7 +88,7 @@
     for(const l of lessons()){if(isReviewLesson(l))continue;for(let i=0;i<l.words.length;i++){
       const row=l.words[i],term=row[0],translation=gloss(row),signature=normalizeAnswer(term)+'|'+normalizeAnswer(translation);
       if(seen.has(signature))continue;seen.add(signature);items.push({id:l.id+':'+i,term,translation,lesson:lessonTitle(l),lessonId:l.id});
-    }}items.push(...academy.getWords());wordCache.set(key,items);return items;};
+    }}items.unshift(...academy.getWords());wordCache.set(key,items);return items;};
   const getWord=(lesson,index)=>({id:`${lesson.id}:${index}`,term:lesson.words[index][0],translation:glossAt(lesson,index),lesson:lessonTitle(lesson),lessonId:lesson.id});
   const speechCode=()=>({en:'en-US',uk:'uk-UA',ru:'ru-RU',pl:'pl-PL',de:'de-DE',ja:'ja-JP',zh:'zh-CN'})[uiLang]||'en-US';
   const voiceButton=(text,which,label)=>`<button type="button" class="sound-btn voice-btn" data-action="speak" data-speech="${which}" data-text="${escapeHTML(text)}" title="${escapeHTML(label)}" aria-label="${escapeHTML(label)}">${icon('volume',19)}<small>${which==='ui'?uiLang.toUpperCase():model.language.toUpperCase()}</small></button>`;
