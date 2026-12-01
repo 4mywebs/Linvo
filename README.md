@@ -1,22 +1,26 @@
 # Linvo
 
-Free, responsive language-learning website for English 🇬🇧 and Polish 🇵🇱.
+Free, responsive website for learning **English** 🇬🇧 and **Polish** 🇵🇱.
 
-## Version 0.7 — courses
+## Course library (v0.8)
 
-- **128 lessons for each language**, with **1,008 vocabulary items and phrases per language** (**2,016 entries total**).
-- Levels: **A1 — 40**, **A2 — 32**, **B1 — 32**, **B2 — 8**, **C1 — 8**, **C2 — 8** lessons for each language.
-- The 48 newest lessons include original teaching notes and eight practice expressions, translated into all 7 interface languages: English, Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese.
-- Hear the study phrase in English or Polish; hear its translation and lesson notes in the interface language (depending on browser voices).
-- Filter courses by level, practise with quizzes and flashcards, and search the dictionary.
-- Saved XP, completed lessons, reviews and light/dark theme preferences are retained.
+- **200 lessons per study language**, each with vocabulary or phrase practice.
+- **1,440 entries per language** (2,880 learning entries across English and Polish).
+- Levels for each language: **A1: 52**, **A2: 44**, **B1: 44**, **B2: 20**, **C1: 20**, **C2: 20**.
+- New release adds **72 lessons and 432 example expressions per language**.
+- Translations and lesson guides in all 7 interface languages: English, Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese.
+- Pronunciation in the **studied language**, while translations and lesson guides are read in the **interface language** where the browser has a suitable voice.
+- Learn through lessons, quizzes, flashcards, review and a searchable dictionary, with filters for all six levels.
+- Previous lesson IDs are unchanged, retaining completed-lesson progress, XP, review history and light/dark preferences in localStorage.
 
-**B2–C2 sections are short introductions to advanced vocabulary and usage, not CEFR proficiency assessments or certification.**
+**Advanced B2, C1 and C2 modules introduce higher-level expressions, argumentation and language awareness. These short modules are not equivalent to comprehensive CEFR courses or certification.**
 
-## Usage
+## Running locally
 
-This is a static HTML/CSS/JavaScript app without paid APIs or backend. To preview locally, run `python -m http.server 8080` and open `http://localhost:8080/`.
+The site uses plain HTML, CSS and JavaScript (no backend or paid services). Run `python -m http.server 8080` and open http://localhost:8080/.
 
-Commits to `main` deploy automatically via GitHub Actions to [Linvo](https://4mywebs.github.io/Linvo/).
+## Deployment
 
-Progress and preferences are saved in browser localStorage only; accounts and cross-device synchronization are not available.
+Every commit to `main` deploys automatically through GitHub Actions to https://4mywebs.github.io/Linvo/.
+
+Learning progress is stored only in the current browser. No account or device synchronization is provided.
