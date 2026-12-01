@@ -24,6 +24,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/app.js
+          node --check assets/course-practice-v12.js
+          node --check assets/i18n-v12.js
+
+      - name: Run curriculum and UI regression tests
+        run: node --test tests/linvo.test.cjs
+
       - name: Prepare static site
         run: |
           mkdir -p _site
