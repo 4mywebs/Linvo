@@ -1,38 +1,6 @@
-/* Linvo PWA v1.4: caches only same-origin static resources. */
-const CACHE="linvo-offline-v14";
-const HOME="./index.html";
-self.addEventListener("install",event=>{
- event.waitUntil((async()=>{
-  const cache=await caches.open(CACHE);
-  const response=await fetch(HOME,{cache:"reload"});
-  if(!response.ok)throw Error("Unable to cache Linvo home");
-  const html=await response.text();
-  const assets=new Set(["./","./index.html","./manifest.webmanifest","./assets/favicon.svg"]);
-  const re=/(?:src|href)="(assets\/[^"]+)"/g;
-  for(const m of html.matchAll(re))assets.add("./"+m[1]);
-  const resources=[...assets];
-  await Promise.allSettled(resources.map(url=>cache.add(url)));
-  await self.skipWaiting();
- })());
-});
-self.addEventListener("activate",event=>{
- event.waitUntil((async()=>{
-  for(const key of await caches.keys())if(key.startsWith("linvo-offline-")&&key!==CACHE)await caches.delete(key);
-  await self.clients.claim();
- })());
-});
-self.addEventListener("fetch",event=>{
- const request=event.request, url=new URL(request.url);
- if(request.method!=="GET"||url.origin!==self.location.origin)return;
- event.respondWith((async()=>{
-  const cache=await caches.open(CACHE);
-  if(request.mode==="navigate"){
-   try{const fresh=await fetch(request);if(fresh.ok)cache.put(HOME,fresh.clone());return fresh}
-   catch(e){return await cache.match(HOME)||await cache.match("./")||new Response("Linvo is unavailable offline until it is cached.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}})}
-  }
-  const hit=await cache.match(request);
-  if(hit)return hit;
-  try{const result=await fetch(request);if(result.ok&&url.pathname.includes("/assets/"))cache.put(request,result.clone());return result}
-  catch(e){return new Response("Offline resource not available.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}})}
- })());
-});
+/* Linvo offline cache — same-origin public study assets only. */
+const CACHE="linvo-study-v14";
+const CORE=["./assets/theme.js?v=0.3","./assets/data.js?v=0.5","./assets/course-core.js?v=0.7","./assets/course-a1.js?v=0.5","./assets/course-a1-extra.js?v=0.6","./assets/course-a1-v07.js?v=0.7","./assets/course-a1-v08.js?v=0.8","./assets/course-a1-v09.js?v=0.9","./assets/course-a1-v10.js?v=1.0","./assets/course-a1-v11.js?v=1.1","./assets/course-a2.js?v=0.5","./assets/course-a2-extra.js?v=0.6","./assets/course-a2-v07.js?v=0.7","./assets/course-a2-v08.js?v=0.8","./assets/course-a2-v09.js?v=0.9","./assets/course-a2-v10.js?v=1.0","./assets/course-a2-v11.js?v=1.1","./assets/course-b1.js?v=0.5","./assets/course-b1-extra.js?v=0.6","./assets/course-b1-v07.js?v=0.7","./assets/course-b1-v08.js?v=0.8","./assets/course-b1-v09.js?v=0.9","./assets/course-b1-v10.js?v=1.0","./assets/course-b2-v07.js?v=0.7","./assets/course-b2-v08.js?v=0.8","./assets/course-b2-v09.js?v=0.9","./assets/course-b2-v10.js?v=1.0","./assets/course-c1-v07.js?v=0.7","./assets/course-c1-v08.js?v=0.8","./assets/course-c1-v09.js?v=0.9","./assets/course-c1-v10.js?v=1.0","./assets/course-c2-v07.js?v=0.7","./assets/course-c2-v08.js?v=0.8","./assets/course-c2-v09.js?v=0.9","./assets/course-c2-v10.js?v=1.0","./assets/course-review-v11.js?v=1.1","./assets/course-practice-v12.js?v=1.2","./assets/course-skills-v13.js?v=1.3","./assets/i18n.js?v=0.2","./assets/i18n-content.js?v=0.5","./assets/i18n-v12.js?v=1.2","./assets/i18n-v13.js?v=1.3","./assets/i18n-v14.js?v=1.4","./assets/academy-data-v14.js?v=1.4","./assets/academy-stories-v14.js?v=1.4","./assets/academy-v14.js?v=1.4","./assets/app.js?v=1.4","./assets/styles.css?v=0.5","./assets/theme.css?v=0.5","./assets/v12.css?v=1.2","./assets/v13.css?v=1.3","./assets/v14.css?v=1.4","./","./index.html","./manifest.webmanifest","./assets/linvo-icon.svg"];
+self.addEventListener("install",event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);await self.skipWaiting();})())});
+self.addEventListener("activate",event=>{event.waitUntil((async()=>{const names=await caches.keys();await Promise.all(names.filter(n=>n.startsWith("linvo-study-")&&n!==CACHE).map(n=>caches.delete(n)));await self.clients.claim();})())});
+self.addEventListener("fetch",event=>{const req=event.request,url=new URL(req.url);if(req.method!=="GET"||url.origin!==self.location.origin)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);if(req.mode==="navigate"){try{const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res}catch(e){return await cache.match(req)||await cache.match("./index.html")||Response.error()}}const hit=await cache.match(req);if(hit)return hit;try{const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res}catch(e){return Response.error()}})())});
