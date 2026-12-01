@@ -127,7 +127,7 @@
   const isFavorite=id=>favorites[model.language].includes(id);
   function toggleFavorite(id){if(!lessonById(id))return;const list=favorites[model.language];favorites[model.language]=list.includes(id)?list.filter(x=>x!==id):[...list,id];try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites))}catch(e){}render();}
   function exportBackup(){
-    const body=JSON.stringify({app:"Linvo",format:1,created:new Date().toISOString(),progress:model,favorites,uiLanguage:uiLang,theme:window.LINVO_THEME.get()});
+    const body=JSON.stringify({app:"Linvo",format:1,created:new Date().toISOString(),progress:model,favorites,academy:academy.exportData(),uiLanguage:uiLang,theme:window.LINVO_THEME.get()});
     const url=URL.createObjectURL(new Blob([body],{type:"application/json"}));
     const a=document.createElement("a");a.href=url;a.download="linvo-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -137,11 +137,16 @@
     try{
       const body=JSON.parse(await file.text()),p=body.progress;
       if(body.app!=="Linvo"||body.format!==1||!p||!p.langs||!["en","pl"].every(x=>p.langs[x]&&Array.isArray(p.langs[x].completed)&&typeof p.langs[x].review==="object"))throw Error("Unrecognized backup");
-      if(!window.confirm(tr("Замінити поточний прогрес даними з резервної копії?")))return;
+      const merge=document.querySelector('input[name="backup-mode"]:checked')?.value==="merge";
+      if(!window.confirm(tr(merge?"Об’єднати прогрес з резервною копією?":"Замінити поточний прогрес даними з резервної копії?")))return;
+      if(merge){for(const l of ["en","pl"]){const local=model.langs[l],remote=p.langs[l];if(!remote||!Array.isArray(remote.completed))throw Error("Invalid progress");
+          remote.completed=[...new Set([...local.completed,...remote.completed])];remote.review={...local.review,...remote.review};remote.mistakes={...local.mistakes,...remote.mistakes};remote.xp=Math.max(local.xp,remote.xp||0);remote.answers=Math.max(local.answers,remote.answers||0);remote.correct=Math.max(local.correct,remote.correct||0);remote.events=[...new Map([...(local.events||[]),...(remote.events||[])].map(e=>[e.date+":"+e.reason+":"+e.xp,e])).values()].slice(-500);}}
       localStorage.setItem(STORAGE_KEY,JSON.stringify(p));
-      model=load();favorites={en:[],pl:[]};
+      model=load();favorites=merge?loadFavorites():{en:[],pl:[]};
       for(const lang of ["en","pl"]){if(Array.isArray(body.favorites?.[lang]))favorites[lang]=body.favorites[lang].filter(id=>typeof id==="string").slice(0,5000);}
+      if(merge){for(const l of ["en","pl"]){const previous=loadFavorites()[l];favorites[l]=[...new Set([...previous,...favorites[l]])];}}
       try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites))}catch(e){}
+      if(body.academy)academy.importData(body.academy,merge);
       if(I18N.languages.includes(body.uiLanguage)){uiLang=body.uiLanguage;try{localStorage.setItem(UI_KEY,uiLang)}catch(e){}}
       if(["light","dark"].includes(body.theme))window.LINVO_THEME.set(body.theme);
       state.flashQueue=[];state.flashIndex=0;state.lessonPage=0;state.dictPage=0;state.exercise=null;wordCache.clear();navigate("home");
