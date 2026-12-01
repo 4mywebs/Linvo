@@ -42,3 +42,13 @@
 /* Keep seven-language controls usable on narrow mobile screens. */
 @media(max-width:760px){.topbar .lang-switch{display:none}.topbar .crumb{flex:1;min-width:0}.topbar .top-right{gap:7px}}
 @media(max-width:420px){.topbar .top-xp{display:none}.topbar .top-right{flex:none}.interface-select-wrap select{max-width:145px}.topbar .crumb{max-width:120px}}
+
+/* Linvo 0.4 — compact sidebar without branding, unified settings controls */
+.sidebar{padding-top:24px}
+.side-nav{margin-top:0}
+.settings-link{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#767c97;font-size:13px;font-weight:700;text-align:left;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.settings-link svg,.ui-settings-button svg{width:19px;height:19px;flex:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.settings-link:hover,.settings-link.active{background:var(--brand-light);color:var(--brand)}
+.ui-settings-button{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:#767c97;display:grid;place-items:center;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.ui-settings-button:hover,.ui-settings-button.active{background:var(--brand-light);border-color:#d3cef9;color:var(--brand)}
+.ui-settings-button:focus-visible,.settings-link:focus-visible{outline:2px solid var(--brand);outline-offset:3px}

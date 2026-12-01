@@ -159,3 +159,11 @@ html[data-theme="dark"] input,html[data-theme="dark"] select{accent-color:#a698f
 .theme-switch .chip{display:inline-flex;gap:9px;align-items:center;justify-content:center;min-width:108px}
 .theme-switch .chip[aria-pressed="true"]{border-color:#8d81ea}
 @media(max-width:560px){.theme-switch{width:100%}.theme-switch .chip{flex:1}}
+
+/* Linvo 0.4 — settings icons in dark mode */
+html[data-theme="dark"] .settings-link{color:#b6bed5;border-color:transparent;background:transparent}
+html[data-theme="dark"] .settings-link:hover,
+html[data-theme="dark"] .settings-link.active{background:#302b52;color:#c2b8ff}
+html[data-theme="dark"] .ui-settings-button{background:#202536;border-color:#39415a;color:#c5cbe0}
+html[data-theme="dark"] .ui-settings-button:hover,
+html[data-theme="dark"] .ui-settings-button.active{background:#302b52;border-color:#625a94;color:#c2b8ff}
