@@ -48,7 +48,7 @@ window.LINVO_ACADEMY={create({tr,ui,language,rerender,speak,addXP,wordPool}){
  function question(){
  const q=quiz.questions[quiz.index],lesson=quiz.lesson,first=quiz.index===0&&!quiz.checked;
  let explanation="";
- if(first&&lesson)explanation='<div class="academy-explanation">'+(lesson.note?'<p>'+esc(lesson.note[ui()]||lesson.note.en)+'</p><p>'+esc(lesson.example)+'</p>':'<p>'+esc(lesson.text)+'</p><p>'+esc(lesson.translation[ui()]||lesson.translation.en)+'</p>')+'</div>';
+ if(first&&lesson)explanation='<div class="academy-explanation">'+(lesson.note?'<p>'+esc(lesson.note[ui()]||lesson.note.en)+'</p><p>'+esc(lesson.example)+'</p>':'<p class="academy-readable">'+lesson.text.split(/(\s+)/).map(token=>!token.trim()?token:'<button type="button" class="academy-inlineword" data-action="academy-lookup" data-word="'+esc(token)+'" aria-label="'+esc(T('Переклад слова'))+'">'+esc(token)+'</button>').join('')+'</p><p>'+esc(lesson.translation[ui()]||lesson.translation.en)+'</p>')+'</div>';
  if(quiz.checked)explanation='<div class="academy-feedback">'+esc(quiz.selected===q.right?T("Правильно!"):T("Правильна відповідь:")+" "+q.options[q.right])+'</div>';
  return explanation+'<p class="small-label">'+(quiz.index+1)+' / '+quiz.questions.length+'</p><h3>'+esc(q.prompt)+'</h3><div class="academy-answers">'+q.options.map((v,i)=>'<button type="button" class="academy-option '+(quiz.selected===i?"selected":"")+'" data-action="academy-answer" data-index="'+i+'" '+(quiz.checked?"disabled":"")+'>'+esc(v)+'</button>').join("")+'</div>'+(quiz.checked?btn(quiz.index===quiz.questions.length-1?"Завершити":"Далі","next","","btn primary"):"");
  }
@@ -66,7 +66,7 @@ window.LINVO_ACADEMY={create({tr,ui,language,rerender,speak,addXP,wordPool}){
  }
  function listen(speakMode=false){if(!sentence)return btn("Нова вправа","sentence-new","","btn primary");
  const unsupported=speakMode&&!(window.SpeechRecognition||window.webkitSpeechRecognition);
- return (speakMode?'<h3>'+esc(sentence.target)+'</h3><p>'+esc(T("Розпізнавання перевіряє слова, не акцент."))+'</p>':'<p>'+esc(T("Прослухай і запиши почуте, не бачачи тексту."))+'</p>')+
+ return (speakMode?'<h3>'+esc(sentence.target)+'</h3><p>'+esc(T("Розпізнавання перевіряє слова, не акцент.")+" "+T("Звук може оброблятися службами браузера."))+'</p>':'<p>'+esc(T("Прослухай і запиши почуте, не бачачи тексту."))+'</p>')+
  btn("▶ "+T("Прослухати"),"hear",'data-text="'+esc(sentence.target)+'"')+
  (speakMode&&!unsupported?btn("🎙 "+T("Промовити"),"mic","","btn primary"):"")+
  (unsupported?'<p>'+esc(T("Розпізнавання недоступне. Введи текст вручну."))+'</p>':"")+
@@ -102,6 +102,7 @@ window.LINVO_ACADEMY={create({tr,ui,language,rerender,speak,addXP,wordPool}){
  case "add":if(sentence&&!sentence.checked){const i=Number(ds.index);if(sentence.parts[i]){sentence.chosen.push(sentence.parts.splice(i,1)[0]);rerender()}}break;
  case "remove":if(sentence){const i=Number(ds.index);if(sentence.chosen[i]){sentence.parts.push(sentence.chosen.splice(i,1)[0]);sentence.checked=false;rerender()}}break;
  case "sentence-check":if(sentence){sentence.correct=norm(sentence.chosen.map(x=>x.v).join(" "))===norm(sentence.target);sentence.checked=true;if(sentence.correct){addXP(2,"academy:builder");log()}rerender()}break;
+ case "lookup":{const key=norm(ds.word).replace(/[^\\p{L}\\p{N}]/gu,'');const match=wordPool().find(w=>norm(w.term)===key);message=match?ds.word+': '+match.translation:T('Слова немає у словнику Linvo.');rerender();break}
  case "hear":speak(ds.text,"target");break;
  case "delete":d().custom=d().custom.filter(x=>x.id!==ds.id);save();rerender();break;
  case "mark":log();message=T("Заняття записано.");rerender();break;
