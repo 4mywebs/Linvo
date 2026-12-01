@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const ROOT=path.join(__dirname,"..");
+const read=p=>fs.readFileSync(path.join(ROOT,p),"utf8");
+const html=read("index.html");
+const js=[...html.matchAll(/<script\b[^>]*src=["']([^"']+)["']/g)].map(x=>x[1].split("?")[0]);
+const styles=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css(?:\?[^"']*)?)["']/g)].map(x=>x[1].split("?")[0]);
+const code=js.filter(x=>x.endsWith(".js")).map(read).join("\n");
+test("all referenced study scripts and styles exist",()=>{assert.equal(js.length,new Set(js).size,"Duplicate script tags");for(const p of [...js,...styles])assert.ok(fs.existsSync(path.join(ROOT,p)),"Missing asset: "+p)});
+test("all included scripts parse",()=>{for(const p of js){if(p.endsWith(".js"))assert.doesNotThrow(()=>new Function(read(p)),p)}});
+test("offline manifest and service worker refer to a real scoped app",()=>{assert.match(html,/rel=["']manifest["']/);assert.match(html,/serviceWorker\.register/);const manifest=JSON.parse(read("manifest.webmanifest"));assert.equal(manifest.scope,"./");assert.equal(manifest.display,"standalone");assert.ok(manifest.icons.length>0);for(const x of manifest.icons)assert.ok(fs.existsSync(path.join(ROOT,x.src.replace(/^\.\//,""))));const sw=read("sw.js");assert.match(sw,/caches\.open/);assert.match(sw,/assets\//);assert.doesNotThrow(()=>new Function(sw))});
+test("learning functionality remains reachable after academy expansion",()=>{assert.match(code,/LINVO_DATA/);assert.match(code,/renderLearn/);assert.match(code,/importBackup/);assert.match(code,/speak/);assert.match(code,/trainingMode/)});
