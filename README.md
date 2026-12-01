@@ -1,38 +1,38 @@
 # Linvo
 
-Free learning website for **English** 🇬🇧 and **Polish** 🇵🇱.
+Free, responsive website for learning English 🇬🇧 and Polish 🇵🇱.
 
-## Curriculum — v0.9
+## Linvo 1.0: 350 lessons per language
 
-Each learning language now contains **260 lessons** with **1,800 words and example phrases**. Together: 520 bilingual lesson presentations and 3,600 study entries.
+Each language now offers **350 themed mini-lessons** and **2,340 words or example phrases**. In total, both English and Polish provide **700 lessons** and **4,680 learning entries**.
 
-| CEFR level | Lessons per learning language |
+| CEFR-themed level | Lessons per course |
 | --- | ---: |
-| A1 | 62 |
-| A2 | 54 |
-| B1 | 54 |
-| B2 | 30 |
-| C1 | 30 |
-| C2 | 30 |
-| **Total** | **260** |
+| A1 | 77 |
+| A2 | 69 |
+| B1 | 69 |
+| B2 | 45 |
+| C1 | 45 |
+| C2 | 45 |
+| **Total** | **350** |
 
-**What's new in 0.9:** 60 brand-new themed lessons per language, 10 at each level A1–C2, with six examples in each lesson. The 360 new study entries per language include fully authored English and Polish wording plus Ukrainian, Russian, German, Japanese and Simplified Chinese translations.
+This release adds 90 lessons per learning language (15 per level), with six vocabulary or phrase entries per new lesson. The 540 new learning entries in each course have independently written English and Polish versions, plus Ukrainian, Russian, German, Japanese and Simplified Chinese translations. Lesson names and teaching notes are also localized.
 
-Existing lessons remain unchanged; their IDs and stored progress are retained.
+The content spans foundational nouns, calendar dates and travel dialogues through discussions, research vocabulary, formal correspondence, rhetorical devices, idioms, and precise language.
 
-### Features
+**Important:** The B2, C1 and C2 modules are short, thematic vocabulary and phrase units, not complete CEFR-level curricula or a proficiency certification.
 
-- Course language: English or Polish; the default interface is English.
-- Interface translations: English, Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese.
-- Each new lesson also includes a short guide translated into all seven interface languages.
-- Pronunciation of study text in the study language and translations in the interface language (if the browser/OS has the required voices).
-- Level filters for A1–C2, lessons, quizzes, vocabulary search, flashcards, reviews, XP, streaks, and light/dark theme.
-- Existing progress stays in browser localStorage; there are no accounts or device sync.
+## Features
 
-**CEFR note:** The advanced B2, C1 and C2 collections are short themed practice units, not full proficiency certification or a comprehensive CEFR exam.
+- Learn English or Polish, with an English default UI.
+- Interface languages: English, Ukrainian, Russian, Polish, German, Japanese, Simplified Chinese.
+- Lesson translations and speech use your UI language; study words are spoken in the language you are learning, subject to installed browser/OS voices.
+- Level filtering, quizzes, flashcards, dictionary search, reviews, XP, streaks, and light/dark theme.
+- Previous lesson IDs remain unchanged so local completion, review history and preferences are preserved.
+- Progress is saved in the current browser only, without an account or cross-device sync.
 
-### Running and hosting
+## Running and publishing
 
-Static HTML/CSS/JS with no paid API and no server required. Preview with `python -m http.server 8080` and browse to http://localhost:8080/.
+No paid API or backend is required. For local preview run `python -m http.server 8080`, then open http://localhost:8080/.
 
-GitHub Actions automatically publishes `main` to https://4mywebs.github.io/Linvo/.
+Pushes to `main` deploy to https://4mywebs.github.io/Linvo/ using GitHub Actions.
