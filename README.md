@@ -1,25 +1,22 @@
 # Linvo
 
-Free, responsive language-learning website for **English** 🇬🇧 and **Polish** 🇵🇱.
+Free, responsive language-learning website for English 🇬🇧 and Polish 🇵🇱.
 
-## Courses
+## Version 0.7 — courses
 
-- **80 lessons in each learning language**, ranging from A1 foundations through A2 everyday situations to B1 communication.
-- **624 vocabulary items and example phrases per language** (1,248 bilingual study entries in total).
-- New lessons include a short teaching note in all seven supported interface languages.
-- Translate into your selected interface language: English, Ukrainian, Russian, Polish, German, Japanese, or Simplified Chinese.
-- Hear vocabulary in the studied language; hear translations and learning tips in your interface language, using browser text-to-speech voices when available.
-- Filter lessons by A1 (32 units), A2 (24 units) and B1 (24 units). Practice through flashcards, typed answers, multiple-choice exercises and vocabulary search.
-- Track progress with XP, daily streaks and spaced repetition. Choose light or dark mode.
+- **128 lessons for each language**, with **1,008 vocabulary items and phrases per language** (**2,016 entries total**).
+- Levels: **A1 — 40**, **A2 — 32**, **B1 — 32**, **B2 — 8**, **C1 — 8**, **C2 — 8** lessons for each language.
+- The 48 newest lessons include original teaching notes and eight practice expressions, translated into all 7 interface languages: English, Ukrainian, Russian, Polish, German, Japanese and Simplified Chinese.
+- Hear the study phrase in English or Polish; hear its translation and lesson notes in the interface language (depending on browser voices).
+- Filter courses by level, practise with quizzes and flashcards, and search the dictionary.
+- Saved XP, completed lessons, reviews and light/dark theme preferences are retained.
 
-## Technology and local use
+**B2–C2 sections are short introductions to advanced vocabulary and usage, not CEFR proficiency assessments or certification.**
 
-HTML, CSS and JavaScript, no paid APIs or server required. Serve locally with `python -m http.server 8080`, then open `http://localhost:8080/`.
+## Usage
 
-## Deployment
+This is a static HTML/CSS/JavaScript app without paid APIs or backend. To preview locally, run `python -m http.server 8080` and open `http://localhost:8080/`.
 
-Each push to `main` deploys via GitHub Actions to [Linvo](https://4mywebs.github.io/Linvo/).
+Commits to `main` deploy automatically via GitHub Actions to [Linvo](https://4mywebs.github.io/Linvo/).
 
-## Privacy
-
-Progress and preferences are saved in browser `localStorage` and do not synchronize between devices.
+Progress and preferences are saved in browser localStorage only; accounts and cross-device synchronization are not available.
