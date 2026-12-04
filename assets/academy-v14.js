@@ -100,7 +100,7 @@ window.LINVO_ACADEMY={create({tr,ui,language,rerender,speak,addXP,wordPool}){
  case "exam":exam(false);break;case "placement":exam(true);break;
  case "sentence-new":newSentence();break;
  case "add":if(sentence&&!sentence.correct){const i=Number(ds.index);if(sentence.parts[i]){sentence.chosen.push(sentence.parts.splice(i,1)[0]);sentence.checked=false;rerender()}}break;
- case "remove":if(sentence){const i=Number(ds.index);if(sentence.chosen[i]){sentence.parts.push(sentence.chosen.splice(i,1)[0]);sentence.checked=false;rerender()}}break;
+ case "remove":if(sentence&&!sentence.correct){const i=Number(ds.index);if(sentence.chosen[i]){sentence.parts.push(sentence.chosen.splice(i,1)[0]);sentence.checked=false;rerender()}}break;
  case "sentence-check":if(sentence){sentence.correct=norm(sentence.chosen.map(x=>x.v).join(" "))===norm(sentence.target);sentence.checked=true;if(sentence.correct&&!sentence.rewarded.builder){sentence.rewarded.builder=true;addXP(2,"academy:builder");log()}rerender()}break;
  case "lookup":{const key=norm(ds.word).replace(/[.,!?;:()]/g,'');const match=wordPool().find(w=>norm(w.term)===key);message=match?ds.word+': '+match.translation:T('Слова немає у словнику Linvo.');rerender();break}
  case "hear":speak(ds.text,"target");break;

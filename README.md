@@ -2,6 +2,17 @@
 
 Free English 🇬🇧 and Polish 🇵🇱 learning website: https://4mywebs.github.io/Linvo/
 
+## Linvo 1.5 — Stability and quality update
+
+- Correctly accept alternative source-language answers in reverse translation; prevent multiple-choice options with duplicate normalized translations.
+- Restore an unfinished quiz only when session data is valid. Prevent a previous-language Academy quiz from remaining active when the learner switches languages.
+- Stop repeated XP rewards on one solved Academy sentence and use local calendar dates for Academy study tracking.
+- Due-only practice now contains only due vocabulary; the start button is disabled when the due queue is empty. Flashcard "known words" counts only words in the active dictionary.
+- Harden imported Academy study records and recover safely when saving imported data fails.
+- Refresh the offline application cache, remove a duplicate service-worker registration, check the syntax of **all** JavaScript sources in CI and run bilingual curriculum and Academy answer integrity tests.
+
+These are automated and structural checks, not a guarantee that every translation is linguistically perfect or that every browser/device has been manually tested.
+
 ## Linvo 1.4
 
 Linvo has **3,340 study sessions for English and 3,340 for Polish**, spanning CEFR-themed A1–C2 levels. The majority of these sessions are intentionally varied combinations of existing expressions for practice, **not 3,340 unique vocabulary units**.

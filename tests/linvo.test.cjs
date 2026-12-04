@@ -273,3 +273,45 @@ test("Academy PWA assets and accessible voice settings are wired",()=>{
  const manifest=JSON.parse(read("manifest.webmanifest"));
  assert.equal(manifest.display,"standalone");
 });
+
+test("malformed restored quiz state is rejected before rendering",()=>{
+ const broken={lang:"en",ui:"en",exercise:{type:"practice",mode:"choice",index:0,correct:0,questions:[{prompt:"a"}],results:[]}};
+ const s=setup({session:[["linvo:quiz-draft:v14",JSON.stringify(broken)]],hash:"#quiz"});
+ assert.doesNotMatch(s.app.markup,/class="quiz-page"/);
+ assert.match(s.app.markup,/Linvo/);
+});
+test("reverse translation accepts alternate terms with the same meaning",()=>{
+ const{win}=setup();
+ const words=win.LINVO_DATA.en.lessons.filter(l=>!l.isReview).flatMap(l=>l.words.map(([term,translation])=>({term,translation})));
+ const norm=s=>String(s).toLocaleLowerCase().replace(/[.,!?;:]+/g," ").trim();
+ const seen=new Map();let pair;
+ for(const w of words){const key=norm(w.translation),first=seen.get(key);if(first&&norm(first.term)!==norm(w.term)){pair=[first,w];break}seen.set(key,w)}
+ assert.ok(pair,"Expected a pair of expressions with the same translation");
+ const [first,second]=pair;
+ const exercise={type:"practice",lessonId:null,mode:"reverse",questions:[{wordId:"greetings:0",term:first.term,translation:first.translation,prompt:first.translation,answer:first.term,direction:"foreign"}],index:0,correct:0,checked:false,selected:null,finished:false,results:[]};
+ const s=setup({session:[["linvo:quiz-draft:v14",JSON.stringify({lang:"en",ui:"en",exercise})]],hash:"#quiz"});
+ s.typedInput.value=second.term;s.click({action:"check-answer"});
+ assert.match(s.app.markup,/quiz-feedback success/);
+});
+test("switching study language closes the previous language's Academy quiz",()=>{
+ const s=setup();s.go("#academy");s.click({action:"academy-tab",tab:"grammar"});s.click({action:"academy-open",type:"grammar",id:"en-articles"});
+ assert.match(s.app.markup,/data-action="academy-answer"/);
+ s.click({action:"language",lang:"pl"});s.go("#academy");
+ assert.doesNotMatch(s.app.markup,/en-articles/);assert.match(s.app.markup,/academy-tabs/);
+});
+test("Academy grants XP at most once per sentence for builder and listening",()=>{
+ const s=setup();let xp=0;
+ const a=s.win.LINVO_ACADEMY.create({tr:k=>k,ui:()=>"en",language:()=>"en",rerender(){},speak(){},addXP:n=>{xp+=n},wordPool:()=>[{term:"One two three",translation:"Один два три",id:"fixture"}]});
+ a.click("academy-tab",{tab:"builder"});a.click("academy-sentence-new",{});
+ for(const word of ["One","two","three"]){
+   const options=[...a.render().matchAll(/data-action="academy-add" data-index="(\d+)"[^>]*>([^<]+)<\/button>/g)];
+   const option=options.find(x=>x[2]===word);assert.ok(option,word);
+   a.click("academy-add",{index:option[1]});
+ }
+ a.click("academy-sentence-check",{});a.click("academy-sentence-check",{});
+ assert.equal(xp,2);
+ a.click("academy-tab",{tab:"listening"});a.click("academy-sentence-new",{});
+ const form={id:"academy-listen-form",fields:{answer:"One two three"}};
+ a.submit({target:form,preventDefault(){}});a.submit({target:form,preventDefault(){}});
+ assert.equal(xp,5);
+});
