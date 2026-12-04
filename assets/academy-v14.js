@@ -7,18 +7,18 @@ const norm=v=>String(v??"").normalize("NFC").toLocaleLowerCase().replace(/[’�
 const blank=()=>({completed:{grammar:[],reading:[],dialogue:[]},custom:[],exams:[],placement:null,studyDays:{},plan:{minutes:15,days:5},speech:{rate:0.9,voice:""}});
 function sanitize(data){const out={};for(const l of ["en","pl"]){const x=data?.[l]||{},d=blank();
  for(const type of ["grammar","reading","dialogue"])d.completed[type]=Array.isArray(x.completed?.[type])?x.completed[type].filter(v=>typeof v==="string").slice(-300):[];
- d.custom=Array.isArray(x.custom)?x.custom.filter(v=>v&&typeof v.word==="string"&&typeof v.meaning==="string"&&v.word.length<=120&&v.meaning.length<=150).slice(0,300):[];
+ d.custom=Array.isArray(x.custom)?x.custom.filter(v=>v&&typeof v.id==="string"&&v.id.length<=120&&typeof v.word==="string"&&typeof v.meaning==="string"&&v.word.trim()&&v.meaning.trim()&&v.word.length<=120&&v.meaning.length<=150).slice(0,300):[];
  d.exams=Array.isArray(x.exams)?x.exams.filter(v=>v&&Number.isFinite(v.score)).slice(-60):[];
  d.placement=LEVELS.includes(x.placement)?x.placement:null;
- d.studyDays=x.studyDays&&typeof x.studyDays==="object"&&!Array.isArray(x.studyDays)?x.studyDays:{};
+ d.studyDays=Object.fromEntries(Object.entries(x.studyDays&&typeof x.studyDays==="object"&&!Array.isArray(x.studyDays)?x.studyDays:{}).filter(([day,n])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isInteger(n)&&n>0&&n<100000).slice(-730));
  d.plan={minutes:[5,10,15,20,30].includes(x.plan?.minutes)?x.plan.minutes:15,days:[3,4,5,6,7].includes(x.plan?.days)?x.plan.days:5};
  d.speech={rate:[0.7,0.85,0.9,1,1.15].includes(x.speech?.rate)?x.speech.rate:0.9,voice:typeof x.speech?.voice==="string"?x.speech.voice.slice(0,120):""};
  out[l]=d;}return out;}
 function read(){try{return sanitize(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return sanitize({})}}
 window.LINVO_ACADEMY={create({tr,ui,language,rerender,speak,addXP,wordPool}){
  let saved=read(),tab="overview",active=null,quiz=null,step=0,dialogueFeedback="",sentence=null,feedback="",message="",recognized="";
- const T=k=>tr(k),L=()=>language(),d=()=>saved[L()],collection=type=>(type==="dialogue"?C.dialogues:C[type])[L()],day=()=>new Date().toISOString().slice(0,10);
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+ const T=k=>tr(k),L=()=>language(),d=()=>saved[L()],collection=type=>(type==="dialogue"?C.dialogues:C[type])[L()],day=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved));return true}catch(e){return false}};
  const log=()=>{d().studyDays[day()]=(d().studyDays[day()]||0)+1;save()};
  const title=x=>x?.title?.[ui()]||x?.title?.en||"";
  const btn=(t,action,attrs="",cls="btn outline")=>'<button type="button" class="'+cls+'" data-action="academy-'+action+'" '+attrs+'>'+esc(T(t))+'</button>';
@@ -60,7 +60,7 @@ window.LINVO_ACADEMY={create({tr,ui,language,rerender,speak,addXP,wordPool}){
  function newSentence(){const pool=candidate();if(!pool.length){sentence=null;rerender();return}
  const item=pool[Math.floor(Math.random()*pool.length)],parts=item.term.split(/\s+/).map((v,i)=>({v,i}));
  for(let i=parts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[parts[i],parts[j]]=[parts[j],parts[i]]}
- sentence={target:item.term,translation:item.translation,parts,chosen:[],checked:false,correct:false};feedback="";recognized="";rerender();}
+ sentence={target:item.term,translation:item.translation,parts,chosen:[],checked:false,correct:false,rewarded:{}};feedback="";recognized="";rerender();}
  function builder(){if(!sentence)return btn("Нова вправа","sentence-new","","btn primary");
  return '<p>'+esc(sentence.translation)+'</p><p>'+esc(T("Склади речення з поданих слів."))+'</p><div class="academy-tokens">'+sentence.chosen.map((x,i)=>btn(x.v,"remove",'data-index="'+i+'"',"academy-token")).join("")+'</div><div class="academy-tokens">'+sentence.parts.map((x,i)=>btn(x.v,"add",'data-index="'+i+'"',"academy-token")).join("")+'</div>'+(sentence.checked?'<p class="academy-feedback">'+esc(sentence.correct?T("Правильно!"):T("Спробуй ще раз."))+'</p>':"")+'<div class="academy-actions">'+btn("Перевірити","sentence-check","","btn primary")+btn("Нова вправа","sentence-new")+'</div>';
  }
@@ -99,9 +99,9 @@ window.LINVO_ACADEMY={create({tr,ui,language,rerender,speak,addXP,wordPool}){
  case "dialogue":{const l=collection("dialogues").find(x=>x.id===active?.id);if(l?.steps[step]){if(Number(ds.index)===l.steps[step].right){step++;dialogueFeedback="";if(step===l.steps.length){award("dialogue",l.id);active=null;message=T("Діалог завершено.")}rerender()}else{dialogueFeedback=T("Спробуй ще раз.");rerender()}}break}
  case "exam":exam(false);break;case "placement":exam(true);break;
  case "sentence-new":newSentence();break;
- case "add":if(sentence&&!sentence.checked){const i=Number(ds.index);if(sentence.parts[i]){sentence.chosen.push(sentence.parts.splice(i,1)[0]);rerender()}}break;
+ case "add":if(sentence&&!sentence.correct){const i=Number(ds.index);if(sentence.parts[i]){sentence.chosen.push(sentence.parts.splice(i,1)[0]);sentence.checked=false;rerender()}}break;
  case "remove":if(sentence){const i=Number(ds.index);if(sentence.chosen[i]){sentence.parts.push(sentence.chosen.splice(i,1)[0]);sentence.checked=false;rerender()}}break;
- case "sentence-check":if(sentence){sentence.correct=norm(sentence.chosen.map(x=>x.v).join(" "))===norm(sentence.target);sentence.checked=true;if(sentence.correct){addXP(2,"academy:builder");log()}rerender()}break;
+ case "sentence-check":if(sentence){sentence.correct=norm(sentence.chosen.map(x=>x.v).join(" "))===norm(sentence.target);sentence.checked=true;if(sentence.correct&&!sentence.rewarded.builder){sentence.rewarded.builder=true;addXP(2,"academy:builder");log()}rerender()}break;
  case "lookup":{const key=norm(ds.word).replace(/[.,!?;:()]/g,'');const match=wordPool().find(w=>norm(w.term)===key);message=match?ds.word+': '+match.translation:T('Слова немає у словнику Linvo.');rerender();break}
  case "hear":speak(ds.text,"target");break;
  case "delete":d().custom=d().custom.filter(x=>x.id!==ds.id);save();rerender();break;
@@ -119,14 +119,14 @@ window.LINVO_ACADEMY={create({tr,ui,language,rerender,speak,addXP,wordPool}){
   e.preventDefault();const f=new FormData(e.target),word=String(f.get("word")||"").trim(),meaning=String(f.get("meaning")||"").trim();
   if(word&&meaning&&word.length<=120&&meaning.length<=150&&d().custom.length<300&&!d().custom.some(x=>norm(x.word)===norm(word))){d().custom.push({id:String(Date.now())+Math.random().toString(36).slice(2,8),word,meaning});save();message=T("Слово додано.");rerender()}return true;}
  if(["academy-listen-form","academy-speech-form"].includes(e.target.id)){e.preventDefault();const typed=String(new FormData(e.target).get("answer")||"");
- if(sentence){const right=norm(typed)===norm(sentence.target);feedback=right?T("Правильно!"):T("Правильна відповідь:")+" "+sentence.target;if(right){log();addXP(3,"academy:"+tab)}rerender()}return true;}
+ if(sentence){const right=norm(typed)===norm(sentence.target);feedback=right?T("Правильно!"):T("Правильна відповідь:")+" "+sentence.target;if(right&&!sentence.rewarded[tab]){sentence.rewarded[tab]=true;log();addXP(3,"academy:"+tab)}rerender()}return true;}
  return false;}
  function change(e){if(["academy-minutes","academy-days"].includes(e.target.id)){const field=e.target.id.slice(8),v=Number(e.target.value);if((field==="minutes"?[5,10,15,20,30]:[3,4,5,6,7]).includes(v)){d().plan[field]=v;save();rerender()}return true}return false;}
  const getWords=()=>d().custom.map(x=>({id:"academy-custom:"+x.id,term:x.word,translation:x.meaning,lesson:T("Мої слова"),lessonId:"academy-custom"}));
  const exportData=()=>JSON.parse(JSON.stringify(saved));
  function importData(v,merge){if(!v||typeof v!=="object"||!["en","pl"].every(l=>v[l]&&typeof v[l]==="object"))return false;
  const prev=saved;try{const next=sanitize(v);if(merge)for(const l of ["en","pl"]){for(const k of ["grammar","reading","dialogue"])next[l].completed[k]=[...new Set([...prev[l].completed[k],...next[l].completed[k]])];next[l].custom=[...new Map([...prev[l].custom,...next[l].custom].map(x=>[norm(x.word),x])).values()].slice(0,300);next[l].exams=[...prev[l].exams,...next[l].exams].slice(-60);next[l].studyDays={...prev[l].studyDays,...next[l].studyDays};}
- saved=next;save();rerender();return true;}catch(e){saved=prev;return false}}
- return{render,click,submit,change,stats,getWords,exportData,importData,speechPrefs:()=>d().speech,setSpeech:(field,value)=>{if(field==="rate"&&[0.7,0.85,0.9,1,1.15].includes(Number(value)))d().speech.rate=Number(value);if(field==="voice")d().speech.voice=String(value).slice(0,120);save()},reset:()=>{saved={en:blank(),pl:blank()};save();tab="overview";active=null;quiz=null;sentence=null}};
+ saved=next;if(!save()){saved=prev;return false}rerender();return true;}catch(e){saved=prev;return false}}
+ return{render,click,submit,change,stats,getWords,exportData,importData,cancelActivity:()=>{active=null;quiz=null;sentence=null;feedback="";recognized="";tab="overview"},speechPrefs:()=>d().speech,setSpeech:(field,value)=>{if(field==="rate"&&[0.7,0.85,0.9,1,1.15].includes(Number(value)))d().speech.rate=Number(value);if(field==="voice")d().speech.voice=String(value).slice(0,120);save()},reset:()=>{saved={en:blank(),pl:blank()};save();tab="overview";active=null;quiz=null;sentence=null}};
  }};
 })();
