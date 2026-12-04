@@ -280,7 +280,7 @@ test("malformed restored quiz state is rejected before rendering",()=>{
  assert.doesNotMatch(s.app.markup,/class="quiz-page"/);
  assert.match(s.app.markup,/Linvo/);
 });
-test("reverse translation accepts alternate terms with the same meaning",()=>{
+test("reverse translation does not mistake homonyms for synonyms",()=>{
  const{win}=setup();
  const words=win.LINVO_DATA.en.lessons.filter(l=>!l.isReview).flatMap(l=>l.words.map(([term,translation])=>({term,translation})));
  const norm=s=>String(s).toLocaleLowerCase().replace(/[.,!?;:]+/g," ").trim();
@@ -291,6 +291,12 @@ test("reverse translation accepts alternate terms with the same meaning",()=>{
  const exercise={type:"practice",lessonId:null,mode:"reverse",questions:[{wordId:"greetings:0",term:first.term,translation:first.translation,prompt:first.translation,answer:first.term,direction:"foreign"}],index:0,correct:0,checked:false,selected:null,finished:false,results:[]};
  const s=setup({session:[["linvo:quiz-draft:v14",JSON.stringify({lang:"en",ui:"en",exercise})]],hash:"#quiz"});
  s.typedInput.value=second.term;s.click({action:"check-answer"});
+ assert.match(s.app.markup,/quiz-feedback error/);
+});
+test("reverse translation accepts alternatives explicitly authored for one answer",()=>{
+ const exercise={type:"practice",lessonId:null,mode:"reverse",questions:[{wordId:"greetings:0",term:"Hello",translation:"Привіт",prompt:"Привіт",answer:"Hello / Hi",direction:"foreign"}],index:0,correct:0,checked:false,selected:null,finished:false,results:[]};
+ const s=setup({session:[["linvo:quiz-draft:v14",JSON.stringify({lang:"en",ui:"en",exercise})]],hash:"#quiz"});
+ s.typedInput.value="Hi";s.click({action:"check-answer"});
  assert.match(s.app.markup,/quiz-feedback success/);
 });
 test("switching study language closes the previous language's Academy quiz",()=>{

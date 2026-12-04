@@ -4,7 +4,7 @@ Free English 🇬🇧 and Polish 🇵🇱 learning website: https://4mywebs.gith
 
 ## Linvo 1.5 — Stability and quality update
 
-- Correctly accept alternative source-language answers in reverse translation; prevent multiple-choice options with duplicate normalized translations.
+- Accept explicitly authored answer variants, avoid confusing homonyms with synonyms in reverse translation, and prevent multiple-choice options with duplicate normalized translations.
 - Restore an unfinished quiz only when session data is valid. Prevent a previous-language Academy quiz from remaining active when the learner switches languages.
 - Stop repeated XP rewards on one solved Academy sentence and use local calendar dates for Academy study tracking.
 - Due-only practice now contains only due vocabulary; the start button is disabled when the due queue is empty. Flashcard "known words" counts only words in the active dictionary.
