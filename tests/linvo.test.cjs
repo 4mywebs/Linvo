@@ -321,3 +321,23 @@ test("Academy grants XP at most once per sentence for builder and listening",()=
  a.submit({target:form,preventDefault(){}});a.submit({target:form,preventDefault(){}});
  assert.equal(xp,5);
 });
+
+test("invalid Academy archive is rejected without touching existing learning progress",async()=>{
+ const s=setup();s.click({action:"goal",goal:"50"});
+ const original=s.localStorage.getItem("linvo:progress:v1");assert.ok(original);
+ s.go("#settings");
+ const progress=JSON.parse(original);progress.dailyGoal=10;
+ const archive={app:"Linvo",format:1,progress,academy:{en:{},pl:null}};
+ s.events.change({target:{id:"backup-file",files:[{size:125,text:async()=>JSON.stringify(archive)}]}});
+ await new Promise(setImmediate);
+ assert.equal(s.localStorage.getItem("linvo:progress:v1"),original);
+});
+test("valid backup replaces both language settings without losing the app",async()=>{
+ const s=setup();s.click({action:"goal",goal:"50"});s.go("#settings");
+ const progress=JSON.parse(s.localStorage.getItem("linvo:progress:v1"));progress.dailyGoal=30;
+ const archive={app:"Linvo",format:1,progress,uiLanguage:"pl"};
+ s.events.change({target:{id:"backup-file",files:[{size:150,text:async()=>JSON.stringify(archive)}]}});
+ await new Promise(setImmediate);
+ assert.equal(JSON.parse(s.localStorage.getItem("linvo:progress:v1")).dailyGoal,30);
+ assert.match(s.app.markup,/Linvo/);
+});

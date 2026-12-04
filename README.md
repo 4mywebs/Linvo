@@ -8,7 +8,7 @@ Free English 🇬🇧 and Polish 🇵🇱 learning website: https://4mywebs.gith
 - Restore an unfinished quiz only when session data is valid. Prevent a previous-language Academy quiz from remaining active when the learner switches languages.
 - Stop repeated XP rewards on one solved Academy sentence and use local calendar dates for Academy study tracking.
 - Due-only practice now contains only due vocabulary; the start button is disabled when the due queue is empty. Flashcard "known words" counts only words in the active dictionary.
-- Harden imported Academy study records and recover safely when saving imported data fails.
+- Validate incoming backups before changing progress and attempt to restore the previous data if a multi-part import fails. Harden imported Academy study records and detect failed writes.
 - Refresh the offline application cache, remove a duplicate service-worker registration, check the syntax of **all** JavaScript sources in CI and run bilingual curriculum and Academy answer integrity tests.
 
 These are automated and structural checks, not a guarantee that every translation is linguistically perfect or that every browser/device has been manually tested.

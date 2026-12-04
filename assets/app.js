@@ -147,11 +147,14 @@
   }
   async function importBackup(file){
     if(!file||file.size>2000000){window.alert(tr("Не вдалося завантажити резервну копію."));return;}
+    let snapshot=null;
     try{
       const body=JSON.parse(await file.text()),p=body.progress;
-      if(body.app!=="Linvo"||body.format!==1||!p||!p.langs||!["en","pl"].every(x=>p.langs[x]&&Array.isArray(p.langs[x].completed)&&typeof p.langs[x].review==="object"))throw Error("Unrecognized backup");
+      if(body.app!=="Linvo"||body.format!==1||!p||!p.langs||!["en","pl"].every(x=>p.langs[x]&&Array.isArray(p.langs[x].completed)&&p.langs[x].review&&typeof p.langs[x].review==="object"&&!Array.isArray(p.langs[x].review)))throw Error("Unrecognized backup");
+      if(body.academy&&(!["en","pl"].every(x=>body.academy[x]&&typeof body.academy[x]==="object"&&!Array.isArray(body.academy[x]))))throw Error("Invalid Academy data");
       const merge=document.querySelector('input[name="backup-mode"]:checked')?.value==="merge";
       if(!window.confirm(tr(merge?"Об’єднати прогрес з резервною копією?":"Замінити поточний прогрес даними з резервної копії?")))return;
+      snapshot={progress:localStorage.getItem(STORAGE_KEY),favorites:localStorage.getItem(FAVORITES_KEY),academy:academy.exportData(),language:uiLang,theme:window.LINVO_THEME.get()};
       if(merge){for(const l of ["en","pl"]){const local=model.langs[l],remote=p.langs[l];if(!remote||!Array.isArray(remote.completed))throw Error("Invalid progress");
           remote.completed=[...new Set([...local.completed,...remote.completed])];remote.review={...local.review,...remote.review};remote.mistakes={...local.mistakes,...remote.mistakes};remote.xp=Math.max(local.xp,remote.xp||0);remote.answers=Math.max(local.answers,remote.answers||0);remote.correct=Math.max(local.correct,remote.correct||0);remote.events=[...new Map([...(local.events||[]),...(remote.events||[])].map(e=>[e.date+":"+e.reason+":"+e.xp,e])).values()].slice(-500);}}
       localStorage.setItem(STORAGE_KEY,JSON.stringify(p));
@@ -159,11 +162,20 @@
       for(const lang of ["en","pl"]){if(Array.isArray(body.favorites?.[lang]))favorites[lang]=body.favorites[lang].filter(id=>typeof id==="string").slice(0,5000);}
       if(merge){for(const l of ["en","pl"]){const previous=loadFavorites()[l];favorites[l]=[...new Set([...previous,...favorites[l]])];}}
       try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites))}catch(e){}
-      if(body.academy)academy.importData(body.academy,merge);
+      if(body.academy&&!academy.importData(body.academy,merge))throw Error("Could not restore Academy data");
       if(I18N.languages.includes(body.uiLanguage)){uiLang=body.uiLanguage;try{localStorage.setItem(UI_KEY,uiLang)}catch(e){}}
       if(["light","dark"].includes(body.theme))window.LINVO_THEME.set(body.theme);
       state.flashQueue=[];state.flashIndex=0;state.lessonPage=0;state.dictPage=0;state.exercise=null;clearDraft();wordCache.clear();navigate("home");
-    }catch(e){window.alert(tr("Не вдалося завантажити резервну копію."));}
+    }catch(e){
+      if(snapshot)try{
+        if(snapshot.progress===null)localStorage.removeItem(STORAGE_KEY);else localStorage.setItem(STORAGE_KEY,snapshot.progress);
+        if(snapshot.favorites===null)localStorage.removeItem(FAVORITES_KEY);else localStorage.setItem(FAVORITES_KEY,snapshot.favorites);
+        academy.importData(snapshot.academy,false);
+        uiLang=snapshot.language;window.LINVO_THEME.set(snapshot.theme);
+        model=load();favorites=loadFavorites();wordCache.clear();render();
+      }catch(rollbackError){console.warn("Linvo backup rollback incomplete",rollbackError);}
+      window.alert(tr("Не вдалося завантажити резервну копію."));
+    }
   }
   function renderLearn(){const p=progress(),match=lessonMatches(),pages=Math.max(1,Math.ceil(match.length/36));if(state.lessonPage>=pages)state.lessonPage=pages-1;return `${textIntro('Твої уроки','Від перших слів до впевнених розмов.',badge(lessons().length+' '+tr('уроків')))}<section class="course-head"><div><span class="small-label">ОСНОВНИЙ КУРС</span><h2>${lang().flag} ${lang().native}</h2></div><div class="course-progress"><strong>${completion()}%</strong><span>завершено</span></div></section><div class="level-filters" role="group" aria-label="${tr('Рівень')}">${['all','A1','A2','B1','B2','C1','C2'].map(level=>`<button type="button" class="chip ${state.level===level?'selected':''}" data-action="filter-level" data-level="${level}" aria-pressed="${state.level===level}">${level==='all'?tr('Усі рівні'):level} <span class="level-count">${level==='all'?lessons().length:lessons().filter(l=>(l.level||'A1')===level).length}</span></button>`).join('')}</div><div class="catalog-tools"><label class="search-box">${icon('search',18)}<input id="lesson-query" type="search" autocomplete="off" value="${escapeHTML(state.lessonQuery)}" placeholder="Пошук уроків і фраз..." aria-label="Пошук уроків"></label><div class="catalog-kinds"><button type="button" class="chip ${state.lessonKind==='all'?'selected':''}" data-action="lesson-kind" data-kind="all">${tr('Усі заняття')}</button><button type="button" class="chip ${state.lessonKind==='topic'?'selected':''}" data-action="lesson-kind" data-kind="topic">${tr('Нові теми')}</button><button type="button" class="chip ${state.lessonKind==='review'?'selected':''}" data-action="lesson-kind" data-kind="review">${tr('Повторення')}</button><button type="button" class="chip ${state.lessonKind==='favorite'?'selected':''}" data-action="lesson-kind" data-kind="favorite">✦ ${tr('Збережені')}</button></div><label class="skill-filter"><span>${tr('Навичка')}</span><select id="lesson-skill"><option value="all">${tr('Усі навички')}</option>${[['listening','Аудіювання'],['reverse','Зворотний переклад'],['typing','Письмо'],['choice','Вибір відповіді'],['review','Змішані вправи']].map(([v,n])=>`<option value="${v}" ${state.lessonSkill===v?'selected':''}>${tr(n)}</option>`).join('')}</select></label><span class="catalog-count">${match.length} ${tr('занять')}</span></div><div class="lesson-grid">${visibleLessons().map((l,i)=>{const done=p.completed.includes(l.id);return `<button type="button" class="lesson-card ${done?'done':''}" data-action="open-lesson" data-id="${l.id}"><div class="lesson-card-top"><span class="lesson-graphic">${lessonEmoji(l.icon)}</span>${done?`<span class="done-icon" aria-label="Урок завершено">${icon('check',17)}</span>`:badge(l.level||'A1','quiet')}</div><span class="lesson-topic">${escapeHTML(lessonTopic(l))}</span><h3>${escapeHTML(lessonTitle(l))}</h3><div class="lesson-meta"><span>${icon('clock',15)} ${l.minutes} хв</span><span>${done?'Повторити':'Почати'} ${icon('arrow',17)}</span></div></button>`}).join('')}</div><div class="catalog-pager"><button type="button" class="btn outline" data-action="lesson-prev" ${state.lessonPage===0?'disabled':''}>${tr('Назад')}</button><span>${state.lessonPage+1} / ${pages}</span><button type="button" class="btn outline" data-action="lesson-next" ${state.lessonPage>=pages-1?'disabled':''}>${tr('Далі')}</button></div>`}
   const trainingModes=[['choice','Вибір відповіді'],['typing','Письмо'],['listening','Аудіювання'],['reverse','Зворотний переклад']];
