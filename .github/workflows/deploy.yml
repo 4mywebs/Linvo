@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: linvo-pages-v13
+  group: linvo-pages-v15
   cancel-in-progress: true
 
 jobs:
@@ -21,17 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check JavaScript syntax
+      - name: Check syntax of all JavaScript files
         run: |
-          node --check assets/app.js
-          node --check assets/course-practice-v12.js
-          node --check assets/course-skills-v13.js
-          node --check assets/i18n-v12.js
-          node --check assets/i18n-v13.js
-          node --check assets/academy-data-v14.js
-          node --check assets/academy-stories-v14.js
-          node --check assets/academy-v14.js
-          node --check assets/i18n-v14.js
+          find assets -type f -name '*.js' -print0 | xargs -0 -n 1 node --check
           node --check sw.js
 
       - name: Run curriculum and UI regression tests
@@ -64,9 +56,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-
-      - name: Allow the Pages artifact to become available
-        run: sleep 15
 
       - name: Deploy to GitHub Pages
         id: deployment
